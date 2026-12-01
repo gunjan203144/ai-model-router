@@ -1,4 +1,4 @@
-# AI Model Router: live demo (OPMGT 565, Project Group 3)
+# AI Model Router: live demo
 # Type a prompt. The app builds prompt-only features, places the prompt in one of six prompt types,
 # and the random forest router estimates the chance that a Premium model's answer would beat a
 # Budget model's answer. If that chance is low, the prompt goes to Budget.

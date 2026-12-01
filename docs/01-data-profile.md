@@ -53,5 +53,5 @@ The votes are from mid-2025, but the price list is a November 2026 snapshot.
 1. Hand-built price table with sources.
 2. Market map: quality score per model (adjusted for opponents), cost per request, tiers (clustering), value regression.
 3. Prompt clusters and the router (logistic, CART, random forest), trained April to June and tested on July.
-4. Cost-quality curve, Monte Carlo savings, the professor's "cheap-only" mirror question, Shiny demo.
+4. Cost-quality curve, Monte Carlo savings, the "cheap-only" mirror question, Shiny demo.
 5. Project guide document and the deck.

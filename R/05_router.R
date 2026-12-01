@@ -129,7 +129,7 @@ run_pair <- function(cheap_tier, save_models = FALSE) {
     group_by(method) |> slice_max(quality_pct, n = 1, with_ties = FALSE)
   cat("\nPeak quality on each router curve:\n"); print(as.data.frame(mutate(peak, across(where(is.double), ~ round(.x, 2)))))
 
-  # ---- Professor's mirror question: a cheap-only company upgrades its riskiest prompts ----
+  # ---- Mirror question: a cheap-only company upgrades its riskiest prompts ----
   best_lab <- res$model[which.max(res$test_auc[3:5]) + 2]
   bc <- filter(curves, method == best_lab)
   mirror <- bc |> filter(share_premium %in% c(0, 0.1, 0.2, 0.3, 0.5, 1)) |>
