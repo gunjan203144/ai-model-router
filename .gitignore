@@ -1,0 +1,13 @@
+# Raw Arena data (1.6 GB): download again from Hugging Face, see README
+data/raw/arena/
+# Large intermediate files rebuilt by the R scripts
+data/processed/*.parquet
+data/processed/*.rds
+# Local tooling and OS files
+.claude/
+.Rhistory
+.RData
+.Rproj.user/
+~$*
+Thumbs.db
+desktop.ini

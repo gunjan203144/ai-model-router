@@ -1,0 +1,57 @@
+# Step 1: Data pulled and profiled (2026-11-30)
+
+## What was downloaded
+| File | Source | Size | Notes |
+| --- | --- | --- | --- |
+| `data/raw/arena/train-0000X-of-00007.parquet` (7 files) | [lmarena-ai/arena-human-preference-140k](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k) | 1.6 GB total | Raw, never edited |
+| `data/raw/arena/README_dataset_card.md` | Same | 5 KB | Dataset card (license, field notes) |
+| `data/raw/openrouter/openrouter_models_2026-11-30.json` | [OpenRouter models API](https://openrouter.ai/api/v1/models) | about 1 MB | 469 models with prices |
+
+## What was built
+| File | Built by | Contents |
+| --- | --- | --- |
+| `data/processed/votes.parquet` | `R/01_build_votes.R` | One row per vote: models, winner, date, language, turns, prompt tags, prompt length, and answer style counts |
+| `data/processed/prompts.parquet` | `R/01_build_votes.R` | Vote id and first prompt text (for prompt features and the Shiny demo) |
+| `data/processed/openrouter_prices.csv` | `R/02_profile.R` | Model id, name, input and output price per 1M tokens, context window, date added |
+| `output/tables/model_win_rates_raw.csv` | `R/02_profile.R` | Raw win rate per model (not adjusted for opponents) |
+
+**Answer text was not kept.** The router may only use the prompt, so the processed table holds no response text. Answer style counts (tokens, headers, lists, bold) are kept only for the length-bias check.
+
+## What the data looks like
+- **135,634 votes, 53 models,** 2025-04-16 to 2025-07-24.
+- **Votes by month:** April 8,782 · May 28,265 · June 53,522 · July 45,065.
+- **Outcomes:** model A 35.8% · model B 36.7% · tie 15.9% · both bad 11.6%.
+- **Language:** English 71,175 (52%); then Polish, undetermined, Russian, Chinese.
+- **Turns:** 86% are single-turn conversations.
+- **Prompt tags available** (computed from the prompt by the dataset authors, so they are allowed router inputs): complexity, creativity, domain knowledge, problem solving, real-world, specificity, technical accuracy, creative writing, instruction following, math, code. 29% of prompts involve code.
+
+## Analysis sample
+English, single-turn and decisive (ties and "both bad" removed, since the course covers binary outcomes): **44,354 votes.**
+
+| Month | Votes | Role |
+| --- | --- | --- |
+| April | 3,622 | Train |
+| May | 9,979 | Train |
+| June | 16,835 | Train |
+| July | 13,918 | Test (unseen month) |
+
+Train = 30,436 votes; test = 13,918 votes (31%).
+
+## First signals (not final results)
+- **Length bias is real:** the longer answer wins **61.4%** of decisive votes (44,231 pairs with different lengths). The full check will control for model quality.
+- **Win rates spread widely:** raw win rates run from 70.7% (gemini-2.5-pro) to 28.1% (gpt-4o-mini). These are not yet adjusted for who each model faced.
+
+## Issue found: prices for 2025 models
+The votes are from mid-2025, but the price list is a November 2026 snapshot.
+- Only 8 of 52 Arena models matched a price automatically, because names differ (for example `o3-2025-04-16` vs. `openai/o3`).
+- By hand, about half have a current price (o3, GPT-4.1, GPT-4o-mini, Gemini 2.5 Pro and Flash, Llama 4, Qwen3, Nova Pro, Command A, Mistral Small 3.1).
+- Retired models (Claude 3.5 and 3.7, Claude 4 Sonnet and Opus, Grok 3, Gemini 2.0, Gemma 3n, Hunyuan, Magistral, QwQ) have no current price.
+
+**Plan:** build a hand-checked price table (`data/processed/model_prices.csv`) with one row per Arena model: the list price at the time of the votes, taken from the provider's own pricing page or OpenRouter, plus the source link. Models without a reliable price are left out of the market map, but they stay in the router training data.
+
+## Next steps
+1. Hand-built price table with sources.
+2. Market map: quality score per model (adjusted for opponents), cost per request, tiers (clustering), value regression.
+3. Prompt clusters and the router (logistic, CART, random forest), trained April to June and tested on July.
+4. Cost-quality curve, Monte Carlo savings, the professor's "cheap-only" mirror question, Shiny demo.
+5. Project guide document and the deck.

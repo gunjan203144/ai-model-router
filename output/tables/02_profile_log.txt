@@ -1,0 +1,143 @@
+Warning message:
+package 'arrow' was built under R version 4.6.2 
+== Size ==
+135634 votes, 53 models
+Dates: 2025-04-16 17:20:51 to 2025-07-24 16:59:41 
+
+== Votes by month ==
+# A tibble: 4 × 2
+  month       n
+  <chr>   <int>
+1 2025-04  8782
+2 2025-05 28265
+3 2025-06 53522
+4 2025-07 45065
+
+== Outcome ==
+# A tibble: 4 × 3
+  winner       n share
+  <chr>    <int> <chr>
+1 both_bad 15754 11.6%
+2 model_a  48563 35.8%
+3 model_b  49785 36.7%
+4 tie      21532 15.9%
+
+== Top languages ==
+# A tibble: 8 × 2
+  language     n
+  <chr>    <int>
+1 en       71175
+2 pl       13813
+3 und      11835
+4 ru        9263
+5 zh        6501
+6 de        4311
+7 ko        2486
+8 ja        2444
+
+== Turns ==
+# A tibble: 4 × 2
+  turns      n
+  <dbl>  <int>
+1     1 116433
+2     2  12331
+3     3   3570
+4     4   3300
+
+Code prompts: 29.0%  Missing prompt text: 0 
+
+== Prompt tag rates ==
+         crit_complexity          crit_creativity              crit_domain 
+                   0.490                    0.527                    0.811 
+            crit_problem           crit_realworld         crit_specificity 
+                   0.680                    0.572                    0.592 
+          crit_technical      is_creative_writing is_instruction_following 
+                   0.611                    0.085                    0.182 
+                 is_math                  is_code 
+                   0.080                    0.290 
+
+== Analysis sample (English, single turn, decisive) ==
+ 44354 votes
+# A tibble: 4 × 2
+  month       n
+  <chr>   <int>
+1 2025-04  3622
+2 2025-05  9979
+3 2025-06 16835
+4 2025-07 13918
+
+Longer answer wins: 61.4% of 44231 decisive votes
+
+== Raw win rate by model (top 10 / bottom 5; not adjusted for opponents) ==
+# A tibble: 10 × 3
+   model                               battles win_rate
+   <chr>                                 <int>    <dbl>
+ 1 gemini-2.5-pro                         3035    0.707
+ 2 gemini-2.5-pro-preview-03-25            584    0.692
+ 3 grok-4-0709                             506    0.656
+ 4 o3-2025-04-16                          2936    0.635
+ 5 deepseek-r1-0528                       2053    0.631
+ 6 grok-3-preview-02-24                   2091    0.622
+ 7 gemini-2.5-pro-preview-05-06           1114    0.618
+ 8 gemini-2.5-flash                       3072    0.612
+ 9 chatgpt-4o-latest-20250326             2678    0.608
+10 llama-4-maverick-03-26-experimental    1938    0.589
+# A tibble: 5 × 3
+  model                               battles win_rate
+  <chr>                                 <int>    <dbl>
+1 amazon.nova-pro-v1:0                   2038    0.336
+2 mistral-small-3.1-24b-instruct-2503     985    0.334
+3 magistral-medium-2506                   760    0.322
+4 claude-3-5-haiku-20241022              2159    0.295
+5 gpt-4o-mini-2024-07-18                  235    0.281
+
+== OpenRouter snapshot ==
+ 469 models; output price per 1M tokens:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.030   0.600   2.150   8.039   8.000 180.000 
+
+Auto-matched to a price: 8 of 52 models
+ [1] "gemini-2.5-pro-preview-03-25"                
+ [2] "grok-4-0709"                                 
+ [3] "o3-2025-04-16"                               
+ [4] "grok-3-preview-02-24"                        
+ [5] "gemini-2.5-pro-preview-05-06"                
+ [6] "chatgpt-4o-latest-20250326"                  
+ [7] "llama-4-maverick-03-26-experimental"         
+ [8] "qwen3-235b-a22b-no-thinking"                 
+ [9] "minimax-m1"                                  
+[10] "gemini-2.0-flash-thinking-exp-01-21"         
+[11] "gemini-2.5-flash-preview-04-17"              
+[12] "o4-mini-2025-04-16"                          
+[13] "mistral-medium-2505"                         
+[14] "deepseek-v3-0324"                            
+[15] "gpt-4.1-2025-04-14"                          
+[16] "qwen-max-2025-01-25"                         
+[17] "grok-3-mini-high"                            
+[18] "gemini-2.5-flash-lite-preview-06-17-thinking"
+[19] "qwen3-235b-a22b"                             
+[20] "kimi-k2-0711-preview"                        
+[21] "hunyuan-turbos-20250416"                     
+[22] "qwen3-235b-a22b-instruct-2507"               
+[23] "grok-3-mini-beta"                            
+[24] "claude-opus-4-20250514-thinking-16k"         
+[25] "claude-opus-4-20250514"                      
+[26] "qwq-32b"                                     
+[27] "mistral-small-2506"                          
+[28] "gemini-2.0-flash-001"                        
+[29] "claude-sonnet-4-20250514-thinking-32k"       
+[30] "gpt-4.1-mini-2025-04-14"                     
+[31] "gemma-3n-e4b-it"                             
+[32] "command-a-03-2025"                           
+[33] "claude-sonnet-4-20250514"                    
+[34] "o3-mini"                                     
+[35] "amazon-nova-experimental-chat-05-14"         
+[36] "llama-4-maverick-17b-128e-instruct"          
+[37] "llama-4-scout-17b-16e-instruct"              
+[38] "claude-3-5-sonnet-20241022"                  
+[39] "claude-3-7-sonnet-20250219-thinking-32k"     
+[40] "claude-3-7-sonnet-20250219"                  
+[41] "amazon.nova-pro-v1:0"                        
+[42] "mistral-small-3.1-24b-instruct-2503"         
+[43] "magistral-medium-2506"                       
+[44] "claude-3-5-haiku-20241022"                   

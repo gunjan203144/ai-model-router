@@ -1,0 +1,53 @@
+arena_model,provider,family,in_per_m,out_per_m,basis,confidence,source,note
+gemini-2.5-pro,Google,gemini-2.5-pro,1.25,10,first-party list,high,https://ai.google.dev/gemini-api/docs/pricing,Prompts up to 200k tokens; matches OpenRouter 2026 snapshot
+gemini-2.5-pro-preview-03-25,Google,gemini-2.5-pro,1.25,10,first-party list,high,https://ai.google.dev/gemini-api/docs/pricing,Preview priced same as GA
+gemini-2.5-pro-preview-05-06,Google,gemini-2.5-pro,1.25,10,first-party list,high,https://ai.google.dev/gemini-api/docs/pricing,Preview priced same as GA
+gemini-2.5-flash,Google,gemini-2.5-flash,0.30,2.50,first-party list,high,https://ai.google.dev/gemini-api/docs/pricing,GA price from June 2025; matches OpenRouter
+gemini-2.5-flash-preview-04-17,Google,gemini-2.5-flash,0.15,3.50,first-party list,medium,https://ai.google.dev/gemini-api/docs/pricing,Preview price with thinking on (0.60 without thinking)
+gemini-2.5-flash-lite-preview-06-17-thinking,Google,gemini-2.5-flash-lite,0.10,0.40,first-party list,high,https://ai.google.dev/gemini-api/docs/pricing,Matches OpenRouter
+gemini-2.0-flash-001,Google,gemini-2.0-flash,0.10,0.40,first-party list,high,https://ai.google.dev/gemini-api/docs/pricing,
+gemini-2.0-flash-thinking-exp-01-21,Google,gemini-2.0-flash,,,none,none,,Free experimental model; never had a list price
+gemma-3-27b-it,Google,gemma-3,0.08,0.16,open-weight host,medium,https://openrouter.ai/google/gemma-3-27b-it,Open model; cheapest common host price
+gemma-3n-e4b-it,Google,gemma-3n,0.02,0.04,open-weight host,low,https://openrouter.ai/google/gemma-3n-e4b-it,Open model; host price around mid-2025
+o3-2025-04-16,OpenAI,o3,2,8,first-party list,high,https://openai.com/api/pricing/,Price after the June 10 2025 cut (was 10/40); matches OpenRouter
+o4-mini-2025-04-16,OpenAI,o4-mini,1.10,4.40,first-party list,high,https://openai.com/api/pricing/,
+o3-mini,OpenAI,o3-mini,1.10,4.40,first-party list,high,https://openai.com/api/pricing/,
+gpt-4.1-2025-04-14,OpenAI,gpt-4.1,2,8,first-party list,high,https://openai.com/api/pricing/,Matches OpenRouter
+gpt-4.1-mini-2025-04-14,OpenAI,gpt-4.1-mini,0.40,1.60,first-party list,high,https://openai.com/api/pricing/,Matches OpenRouter
+chatgpt-4o-latest-20250326,OpenAI,gpt-4o,5,15,first-party list,high,https://platform.openai.com/docs/models/chatgpt-4o-latest,
+gpt-4o-2024-11-20,OpenAI,gpt-4o,2.50,10,first-party list,high,https://openai.com/api/pricing/,Matches OpenRouter
+gpt-4o-mini-2024-07-18,OpenAI,gpt-4o-mini,0.15,0.60,first-party list,high,https://openai.com/api/pricing/,Matches OpenRouter
+claude-opus-4-20250514,Anthropic,claude-opus-4,15,75,first-party list,high,https://www.anthropic.com/pricing,Same price later kept for Opus 4.1 (OpenRouter)
+claude-opus-4-20250514-thinking-16k,Anthropic,claude-opus-4,15,75,first-party list,high,https://www.anthropic.com/pricing,Thinking tokens billed as output
+claude-sonnet-4-20250514,Anthropic,claude-sonnet-4,3,15,first-party list,high,https://www.anthropic.com/pricing,Same price as Sonnet 4.5 (OpenRouter)
+claude-sonnet-4-20250514-thinking-32k,Anthropic,claude-sonnet-4,3,15,first-party list,high,https://www.anthropic.com/pricing,Thinking tokens billed as output
+claude-3-7-sonnet-20250219,Anthropic,claude-3.7-sonnet,3,15,first-party list,high,https://www.anthropic.com/pricing,
+claude-3-7-sonnet-20250219-thinking-32k,Anthropic,claude-3.7-sonnet,3,15,first-party list,high,https://www.anthropic.com/pricing,
+claude-3-5-sonnet-20241022,Anthropic,claude-3.5-sonnet,3,15,first-party list,high,https://www.anthropic.com/pricing,
+claude-3-5-haiku-20241022,Anthropic,claude-3.5-haiku,0.80,4,first-party list,high,https://www.anthropic.com/pricing,
+grok-4-0709,xAI,grok-4,3,15,first-party list,high,https://docs.x.ai/docs/models,
+grok-3-preview-02-24,xAI,grok-3,3,15,first-party list,high,https://docs.x.ai/docs/models,
+grok-3-mini-high,xAI,grok-3-mini,0.30,0.50,first-party list,high,https://docs.x.ai/docs/models,
+grok-3-mini-beta,xAI,grok-3-mini,0.30,0.50,first-party list,high,https://docs.x.ai/docs/models,
+deepseek-r1-0528,DeepSeek,deepseek-r1,0.55,2.19,first-party list,high,https://api-docs.deepseek.com/quick_start/pricing,Standard (non-discount) hours
+deepseek-v3-0324,DeepSeek,deepseek-v3,0.27,1.10,first-party list,high,https://api-docs.deepseek.com/quick_start/pricing,Standard (non-discount) hours
+qwen3-235b-a22b,Alibaba,qwen3-235b,0.14,0.80,open-weight host,medium,https://openrouter.ai/qwen/qwen3-235b-a22b-2507,Open model; host price
+qwen3-235b-a22b-no-thinking,Alibaba,qwen3-235b,0.14,0.80,open-weight host,medium,https://openrouter.ai/qwen/qwen3-235b-a22b-2507,Open model; host price
+qwen3-235b-a22b-instruct-2507,Alibaba,qwen3-235b,0.14,0.80,open-weight host,high,https://openrouter.ai/qwen/qwen3-235b-a22b-2507,Matches OpenRouter
+qwen3-30b-a3b,Alibaba,qwen3-30b,0.12,0.50,open-weight host,medium,https://openrouter.ai/qwen/qwen3-30b-a3b,Matches OpenRouter 2026 snapshot
+qwen-max-2025-01-25,Alibaba,qwen-max,1.60,6.40,first-party list,medium,https://www.alibabacloud.com/help/en/model-studio/models,International region
+qwq-32b,Alibaba,qwq-32b,0.15,0.20,open-weight host,low,https://openrouter.ai/qwen/qwq-32b,Open model; host price around mid-2025
+minimax-m1,MiniMax,minimax-m1,0.40,2.20,first-party list,medium,https://www.minimax.io/price,Input up to 200k tokens
+kimi-k2-0711-preview,Moonshot,kimi-k2,0.60,2.50,first-party list,medium,https://platform.moonshot.ai/docs/pricing,Cache-miss input price
+mistral-medium-2505,Mistral,mistral-medium-3,0.40,2,first-party list,high,https://mistral.ai/pricing,
+mistral-small-2506,Mistral,mistral-small-3.2,0.10,0.30,first-party list,high,https://mistral.ai/pricing,
+mistral-small-3.1-24b-instruct-2503,Mistral,mistral-small-3.1,0.10,0.30,first-party list,high,https://mistral.ai/pricing,
+magistral-medium-2506,Mistral,magistral-medium,2,5,first-party list,high,https://mistral.ai/pricing,
+llama-4-maverick-17b-128e-instruct,Meta,llama-4-maverick,0.35,1,open-weight host,medium,https://openrouter.ai/meta-llama/llama-4-maverick,Open model; no first-party API price
+llama-4-maverick-03-26-experimental,Meta,llama-4-maverick,,,none,none,,Unreleased experimental chat version; not sold
+llama-4-scout-17b-16e-instruct,Meta,llama-4-scout,0.10,0.30,open-weight host,medium,https://openrouter.ai/meta-llama/llama-4-scout,Open model; host price
+llama-3.3-70b-instruct,Meta,llama-3.3-70b,0.59,0.79,open-weight host,medium,https://openrouter.ai/meta-llama/llama-3.3-70b-instruct,Open model; host price
+amazon.nova-pro-v1:0,Amazon,nova-pro,0.80,3.20,first-party list,high,https://aws.amazon.com/bedrock/pricing/,Matches OpenRouter
+amazon-nova-experimental-chat-05-14,Amazon,nova-experimental,,,none,none,,Unreleased experimental model; not sold
+command-a-03-2025,Cohere,command-a,2.50,10,first-party list,high,https://cohere.com/pricing,Matches OpenRouter
+hunyuan-turbos-20250416,Tencent,hunyuan-turbos,0.11,0.28,first-party list,low,https://cloud.tencent.com/document/product/1729/97731,Converted from CNY list price (0.8 / 2 CNY per 1M)

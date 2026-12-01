@@ -1,0 +1,6 @@
+"model","test_auc","test_accuracy"
+"Baseline (always predict majority)",0.5,0.540707467714767
+"Rule of thumb",0.503517367537773,0.498877035373386
+"Logistic regression",0.52431467982847,0.536777091521617
+"CART",0.5,0.540707467714767
+"Random forest",0.509710765309102,0.534250421111735

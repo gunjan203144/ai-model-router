@@ -1,0 +1,154 @@
+Warning message:
+package 'arrow' was built under R version 4.6.2 
+
+
+================ Premium vs Budget ================
+Train battles: 6150  Test battles (July): 2850 
+Outcome shares (all months): premium wins 0.469  tie/both bad 0.259  cheap wins 0.273 
+Mean answer tokens: premium 893  cheap 824 
+
+Logistic regression: significant terms (p < 0.05)
+                 Estimate Std. Error z value Pr(>|z|)
+crit_specificity   -0.258      0.084  -3.061    0.002
+
+CART: CV-best tree has 0 splits
+
+Test month (July) performance:
+                               model test_auc test_accuracy
+1 Baseline (always predict majority)    0.500         0.533
+2                      Rule of thumb    0.518         0.513
+3                Logistic regression    0.539         0.554
+4                               CART    0.500         0.533
+5                      Random forest    0.534         0.535
+
+Test: premium-only quality 0.602, cheap-only 0.398 (= 66.1% of premium); cost per 1k: premium $18.20, cheap $0.61 (30x)
+
+Most savings while keeping at least 95% of premium quality (July test):
+                            method share_premium quality_pct savings_pct
+1  Perfect hindsight (upper bound)          0.18       95.98       79.12
+2                    Random forest          0.76       95.22       18.31
+3                             CART          0.85       95.05       14.77
+4                           Random          0.86       95.25       13.53
+5              Logistic regression          0.79       95.10       11.62
+6 Rule: longest prompts to Premium          0.82       95.75       11.50
+
+Peak quality on each router curve:
+               method share_premium quality cost quality_pct cost_pct
+1                CART             1     0.6 0.02         100      100
+2 Logistic regression             1     0.6 0.02         100      100
+3       Random forest             1     0.6 0.02         100      100
+  savings_pct
+1           0
+2           0
+3           0
+
+Mirror question (start cheap-only, upgrade the top share chosen by Logistic regression ):
+  share_premium quality_pct gap_closed_pct cost_vs_cheap_x savings_pct
+1           0.0       66.08           0.00            1.00       96.67
+2           0.1       71.21          15.12            4.67       84.48
+3           0.2       77.10          32.47            8.27       72.50
+4           0.3       79.60          39.86           12.25       59.27
+5           0.5       86.83          61.17           18.97       36.94
+6           1.0      100.00         100.00           30.07        0.00
+Random upgrading closes the same share of the gap as the share upgraded: 10, 20, 30 %
+
+Premium strict-win rate by prompt type (train):
+                  cluster_name battles premium_strict_win cheap_good_enough
+1        Advice and comparison     226              0.504             0.496
+2             Creative writing     193              0.492             0.508
+3 Detailed technical questions    2480              0.481             0.519
+4                  Pasted code     283              0.470             0.530
+5   Simple chat and quick asks    2524              0.462             0.538
+6                         Math     444              0.421             0.579
+
+Random forest variable importance (top 10):
+            feature MeanDecreaseAccuracy
+1   crit_complexity            10.697024
+2           kw_math             9.988757
+3   crit_creativity             9.344200
+4    crit_realworld             9.329172
+5  crit_specificity             8.989037
+6       crit_domain             8.495619
+7      crit_problem             6.005573
+8      has_question             5.885221
+9         log_words             5.532510
+10          is_code             4.847447
+
+
+================ Premium vs Mid ================
+Train battles: 9439  Test battles (July): 3562 
+Outcome shares (all months): premium wins 0.441  tie/both bad 0.261  cheap wins 0.299 
+Mean answer tokens: premium 873  cheap 720 
+
+Logistic regression: significant terms (p < 0.05)
+                 Estimate Std. Error z value Pr(>|z|)
+(Intercept)        -1.895      0.878  -2.159    0.031
+crit_creativity     0.143      0.056   2.549    0.011
+crit_specificity   -0.165      0.068  -2.421    0.015
+digit_share        -2.103      0.727  -2.893    0.004
+kw_explain          0.121      0.049   2.459    0.014
+
+CART: CV-best tree has 0 splits
+
+Test month (July) performance:
+                               model test_auc test_accuracy
+1 Baseline (always predict majority)    0.500         0.541
+2                      Rule of thumb    0.504         0.499
+3                Logistic regression    0.524         0.537
+4                               CART    0.500         0.541
+5                      Random forest    0.510         0.534
+
+Test: premium-only quality 0.585, cheap-only 0.415 (= 70.8% of premium); cost per 1k: premium $17.92, cheap $3.56 (5x)
+
+Most savings while keeping at least 95% of premium quality (July test):
+                            method share_premium quality_pct savings_pct
+1  Perfect hindsight (upper bound)          0.15       96.45       67.46
+2                    Random forest          0.76       95.16       18.91
+3              Logistic regression          0.78       95.16       16.80
+4                             CART          0.79       95.06       16.72
+5                           Random          0.83       95.04       13.62
+6 Rule: longest prompts to Premium          0.81       95.35        8.98
+
+Peak quality on each router curve:
+               method share_premium quality cost quality_pct cost_pct
+1                CART             1    0.59 0.02         100      100
+2 Logistic regression             1    0.59 0.02         100      100
+3       Random forest             1    0.59 0.02         100      100
+  savings_pct
+1           0
+2           0
+3           0
+
+Mirror question (start cheap-only, upgrade the top share chosen by Logistic regression ):
+  share_premium quality_pct gap_closed_pct cost_vs_cheap_x savings_pct
+1           0.0       70.84           0.00            1.00       80.15
+2           0.1       74.39          12.17            1.45       71.11
+3           0.2       76.93          20.89            1.95       61.32
+4           0.3       81.01          34.87            2.43       51.68
+5           0.5       86.67          54.28            3.27       35.07
+6           1.0      100.00         100.00            5.04        0.00
+Random upgrading closes the same share of the gap as the share upgraded: 10, 20, 30 %
+
+Premium strict-win rate by prompt type (train):
+                  cluster_name battles premium_strict_win cheap_good_enough
+1             Creative writing     316              0.472             0.528
+2        Advice and comparison     329              0.459             0.541
+3 Detailed technical questions    3824              0.447             0.553
+4   Simple chat and quick asks    3873              0.429             0.571
+5                         Math     734              0.398             0.602
+6                  Pasted code     363              0.358             0.642
+
+Random forest variable importance (top 10):
+                    feature MeanDecreaseAccuracy
+1                   is_code            11.133939
+2           crit_creativity            10.776623
+3  is_instruction_following            10.219097
+4               digit_share             8.952044
+5                 log_words             8.752544
+6              has_question             8.407548
+7                 cluster_f             7.667225
+8            crit_technical             7.126285
+9                kw_explain             7.125209
+10         crit_specificity             6.526601
+
+Saved charts.

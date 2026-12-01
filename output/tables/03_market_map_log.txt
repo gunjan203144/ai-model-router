@@ -1,0 +1,131 @@
+Warning message:
+package 'arrow' was built under R version 4.6.2 
+Position (shown-first) effect, log-odds: -0.024 
+Style coefficients (log-odds, SE):
+       Estimate Std. Error
+sd$len    0.389      0.017
+sd$hdr    0.045      0.012
+sd$lst    0.029      0.011
+sd$bld    0.088      0.012
+Correlation raw vs style-controlled scores: 0.807 
+k-means vs hierarchical agreement table:
+      hclust
+kmeans  1  2  3
+     1 15  3  0
+     2  2  0  9
+     3  4 13  0
+k-means vs hierarchical agreement (best match): 80 %
+
+Value regression: score ~ log10(cost per request)
+                 Estimate Std. Error   t value     Pr(>|t|)
+(Intercept)     1137.7248   25.48723 44.639017 2.767689e-38
+log10(cost_req)   48.8986    9.10757  5.369006 2.826227e-06
+R-squared: 0.396 
+
+Typical prompt tokens: 26 
+
+== Tier summary ==
+# A tibble: 3 × 4
+  tier        n score cost_per_1k
+  <fct>   <int> <dbl>       <dbl>
+1 Premium    11  1071       12.9 
+2 Mid        18  1012        3.54
+3 Budget     17   956        0.43
+
+== Market map ==
+                                          model    tier score score_raw cost_1k
+1                                 o3-2025-04-16 Premium  1123      1097   7.100
+2                  gemini-2.5-pro-preview-03-25 Premium  1105      1139  12.939
+3                                gemini-2.5-pro Premium  1096      1151  13.586
+4                                   grok-4-0709 Premium  1076      1113  20.146
+5                    chatgpt-4o-latest-20250326 Premium  1072      1080  11.164
+6                            o4-mini-2025-04-16 Premium  1070      1040   2.878
+7                          kimi-k2-0711-preview     Mid  1060      1019   1.724
+8           claude-opus-4-20250514-thinking-16k Premium  1056      1002  45.317
+9                  gemini-2.5-pro-preview-05-06 Premium  1052      1090  12.926
+10                             deepseek-r1-0528     Mid  1051      1098   2.133
+11                       claude-opus-4-20250514 Premium  1050       997  38.686
+12                                   minimax-m1     Mid  1044      1050   1.473
+13        claude-sonnet-4-20250514-thinking-32k Premium  1042       984   8.700
+14                             gemini-2.5-flash     Mid  1038      1079   3.629
+15                           gpt-4.1-2025-04-14     Mid  1038      1032   5.731
+16                  qwen3-235b-a22b-no-thinking     Mid  1034      1051   0.638
+17                         grok-3-preview-02-24 Premium  1032      1091  21.892
+18                             deepseek-v3-0324     Mid  1023      1035   0.739
+19               gemini-2.5-flash-preview-04-17     Mid  1022      1042   4.198
+20                          mistral-medium-2505     Mid  1019      1037   1.522
+21      claude-3-7-sonnet-20250219-thinking-32k     Mid  1018       910   5.028
+22                     claude-sonnet-4-20250514     Mid  1013       950   7.261
+23                      gpt-4.1-mini-2025-04-14     Mid  1009       983   0.941
+24                   claude-3-7-sonnet-20250219     Mid  1006       906   5.506
+25 gemini-2.5-flash-lite-preview-06-17-thinking  Budget  1005      1026   0.485
+26                      hunyuan-turbos-20250416  Budget  1005      1023   0.254
+27                              qwen3-235b-a22b  Budget  1002      1031   0.613
+28                   claude-3-5-sonnet-20241022     Mid  1000       908   4.981
+29                          qwen-max-2025-01-25     Mid   998      1033   6.120
+30                             grok-3-mini-high  Budget   989      1020   0.695
+31                               gemma-3-27b-it  Budget   983      1028   0.186
+32                             grok-3-mini-beta  Budget   979      1012   0.562
+33                           mistral-small-2506  Budget   970       986   0.244
+34                         gemini-2.0-flash-001  Budget   966       984   0.434
+35                                      qwq-32b  Budget   958       991   0.165
+36                                      o3-mini     Mid   956       947   3.451
+37                            command-a-03-2025     Mid   950       959   6.885
+38               llama-4-scout-17b-16e-instruct  Budget   950       932   0.188
+39           llama-4-maverick-17b-128e-instruct  Budget   945       927   0.610
+40                        magistral-medium-2506     Mid   943       879   3.434
+41                    claude-3-5-haiku-20241022  Budget   932       858   1.492
+42                              gemma-3n-e4b-it  Budget   931       960   0.040
+43                                qwen3-30b-a3b  Budget   931       961   0.401
+44                       llama-3.3-70b-instruct  Budget   923       896   0.470
+45                         amazon.nova-pro-v1:0  Budget   891       886   1.858
+46          mistral-small-3.1-24b-instruct-2503  Budget   888       888   0.205
+   value_resid frontier
+1           91     TRUE
+2           60    FALSE
+3           50    FALSE
+4           21    FALSE
+5           29    FALSE
+6           57     TRUE
+7           57     TRUE
+8          -16    FALSE
+9            7    FALSE
+10          44    FALSE
+11         -18    FALSE
+12          45     TRUE
+13           5    FALSE
+14          20    FALSE
+15           9    FALSE
+16          52     TRUE
+17         -24    FALSE
+18          38    FALSE
+19           0    FALSE
+20          19    FALSE
+21          -7    FALSE
+22         -20    FALSE
+23          19    FALSE
+24         -22    FALSE
+25          29     TRUE
+26          43     TRUE
+27          21    FALSE
+28         -26    FALSE
+29         -32    FALSE
+30           5    FALSE
+31          28     TRUE
+32           0    FALSE
+33           9    FALSE
+34          -8    FALSE
+35           5     TRUE
+36         -61    FALSE
+37         -82    FALSE
+38          -6    FALSE
+39         -35    FALSE
+40         -74    FALSE
+41         -68    FALSE
+42           8     TRUE
+43         -41    FALSE
+44         -52    FALSE
+45        -114    FALSE
+46         -70    FALSE
+
+Saved output/figures/01_market_map.png

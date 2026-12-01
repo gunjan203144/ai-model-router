@@ -1,0 +1,3 @@
+metric,value
+rf_beats_random_share,0.9984
+logit_beats_random_share,0.9678
