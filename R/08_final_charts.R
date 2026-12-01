@@ -98,3 +98,11 @@ rpart.plot(t3, type = 2, extra = 107, box.palette = "BuBn", branch.lty = 1, shad
            main = "")
 dev.off()
 writeLines(sprintf("depth3_tree_test_auc,%.4f", a3), "output/tables/cart_depth3_auc.csv")
+
+# ---- Files the Shiny demo needs ----
+# Router policy: send to Budget when the random forest's chance that Premium wins is below the
+# value that sends 24% of July prompts to Budget (the operating point on the cost-quality curve).
+saveRDS(list(rf_threshold = unname(quantile(tp$p_rf, 0.24)), share_budget = 0.24), "shiny/policy.rds")
+file.copy("output/tables/market_map.csv", "shiny/market_map.csv", overwrite = TRUE)
+file.copy("R/features.R", "shiny/features.R", overwrite = TRUE)
+cat("Saved Shiny demo files\n")

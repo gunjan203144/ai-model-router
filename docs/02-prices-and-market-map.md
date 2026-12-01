@@ -78,13 +78,13 @@ cost = (typical prompt tokens × input price + that model's average answer token
 
 ### What this means for the router
 - The gap between tiers is real but modest. That is the opening for routing: on many prompts, a Budget or Mid model gives an answer people like just as much.
-- The router (next step) asks **which** prompts those are.
+- The router (`R/05_router.R`) asks **which** prompts those are.
 
 ## Caveats to state openly
 1. **Hidden reasoning tokens are not counted.**
    - Arena's token counts cover only the visible answer. o3, o4-mini, DeepSeek R1 and Gemini 2.5 also bill for hidden "thinking" tokens.
    - Their real cost is higher than shown, so o3's spot on the frontier is flattering.
-   - We will test this with a cost multiplier in the Monte Carlo step.
+   - The Monte Carlo step (`R/06_switch_and_monte_carlo.R`) tests this with a 1x to 3x cost multiplier.
 2. **The data covers one moment in time.** These are mid-2025 votes and mid-2025 prices. Prices have fallen since. The method carries over, but the exact model names do not.
 3. **Arena users are not a random sample of company traffic.** Enthusiasts write the prompts, and code and creative prompts are over-represented.
 4. **The reference model has no standard error.** The model is anchored on GPT-4.1, so GPT-4.1 shows an SE of 0. The other SEs (10 to 18 points) are measured relative to it.

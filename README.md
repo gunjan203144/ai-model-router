@@ -4,7 +4,18 @@ An end-to-end analytics project in R that uses **135,634 real human preference v
 
 **Key finding:** a premium model gives a strictly better answer than a budget model in only **47%** of head-to-head comparisons, while costing about **30x** more. A router that reads only the prompt saves **18%** at 95% quality. Switching the default to a better-value model saves **48% to 96%**.
 
+## The idea in plain words
+
+Many companies send every AI request to one expensive model. That is like shipping every package overnight, even the ones that could go by regular mail. This project uses real votes, where people compared two AI answers side by side, to measure how often the expensive answer is actually better. It then tests two ways to spend less:
+
+1. **Route each request:** a model reads the question and sends easy ones to a cheap AI.
+2. **Switch the default:** replace an overpriced model with a cheaper one of similar quality.
+
+Switching saves far more than routing.
+
 ![Market map: model quality vs. cost per 1,000 requests](output/figures/01_market_map.png)
+
+*Each dot is a model. Higher means people preferred its answers; further right means it costs more. The step line shows the best quality available at each price.*
 
 ## Results at a glance
 
@@ -12,11 +23,15 @@ An end-to-end analytics project in R that uses **135,634 real human preference v
 | --- | --- |
 | Does paying more buy better answers? | Yes, but slowly. Each 10x increase in cost buys about 49 quality points, which is a 57% chance of winning a head-to-head vote (R² = 0.40). |
 | How often is the premium answer strictly better? | 47% of Premium vs. Budget battles. The cheap answer tied or won in the other 53%. |
-| Can a prompt-only router tell which requests need premium? | Only weakly. Best out-of-time AUC is 0.54. At 95% of premium quality it saves 18%, against 13.5% for random routing. It beats random in 99.8% of 5,000 bootstrap resamples. |
-| What about switching the default model? | For 6 of 7 popular premium models, a cheaper model keeps at least 95% of the quality score and saves 48% to 96%. |
+| Can a prompt-only router tell which requests need premium? | Only weakly. Its best AUC on a later, unseen month is 0.54, where 0.5 is a coin flip. At 95% of premium quality it saves 18%, against 13.5% for random routing. It beats random in 99.8% of 5,000 bootstrap resamples. |
+| What about switching the default model? | For 6 of 7 popular premium models, a cheaper model keeps at least 95% of the quality score and saves 48% to 96%. This rests on Arena scores, so it should be confirmed with an A/B test. |
 | What is it worth in dollars? | At 1M requests a month: the router saves about **$50K a year** (90% range $30K to $81K). Switching from Claude Opus 4 to MiniMax M1 saves about **$357K a year** ($256K to $485K). |
 
 ![Cost-quality curve on the held-out month](output/figures/03_cost_quality_curve.png)
+
+*Moving left saves money; moving down loses quality. The router (blue) does a little better than random routing (gray) but stays outside the green target zone.*
+
+**How quality is measured:** for each test comparison, the answer we would have served scores 1 if people preferred it, 0.5 for a tie and 0 if it lost. "95% of premium quality" means the average score is at least 95% of what always using the premium model would get.
 
 ## Approach
 
@@ -58,7 +73,7 @@ An end-to-end analytics project in R that uses **135,634 real human preference v
 
 ## How to run
 
-Requirements: R 4.4 or later with `arrow`, `dplyr`, `tidyr`, `ggplot2`, `rpart`, `rpart.plot`, `randomForest`, `pROC` and `shiny`. Node.js with `pptxgenjs` is needed only to rebuild the deck.
+Requirements: R (tested on 4.6.1) with `arrow`, `dplyr`, `tidyr`, `jsonlite`, `tibble`, `ggplot2`, `scales`, `rpart`, `rpart.plot`, `randomForest`, `pROC` and `shiny`. Node.js with `pptxgenjs` is needed only to rebuild the deck.
 
 1. Download the 7 Parquet files from [lmarena-ai/arena-human-preference-140k](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k) into `data/raw/arena/`. The raw data is not stored in this repository because of its size.
 2. From the project root, run the scripts in order:
@@ -77,7 +92,7 @@ Requirements: R 4.4 or later with `arrow`, `dplyr`, `tidyr`, `ggplot2`, `rpart`,
    shiny::runApp("shiny")
    ```
 
-Every script uses seed 565, so results reproduce.
+Scripts with random steps use seed 565, so a full rerun gives the same results. The full run takes about 3 minutes and also refreshes the files the demo needs.
 
 ## Data sources
 
