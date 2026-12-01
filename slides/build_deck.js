@@ -20,7 +20,7 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = "AI Model Router: is the premium model worth it?";
-pres.author = "OPMGT 565 Project Group 3";
+pres.author = "Anurag Muppala, Gunjan Pandey, Sandeep Kumar (OPMGT 565 Project Group 3)";
 const C = pres.SchemeColor;
 
 // ---------- Layouts ----------
@@ -28,7 +28,7 @@ pres.defineSlideMaster({
   title: "TITLE_DARK",
   background: { color: HEX.deep },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.35, w: 8.8, h: 1.5, fontSize: 38, bold: true, color: C.background1, fontFace: "Cambria", valign: "bottom" }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.35, w: 8.8, h: 1.5, fontSize: 38, bold: true, color: C.background1, fontFace: "Cambria", valign: "bottom", align: "left" }, text: "" } },
     { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.0, w: 8.8, h: 1.6, fontSize: 16, color: "D7E6E4", valign: "top" }, text: "" } },
   ],
 });
@@ -85,6 +85,7 @@ s.addText("Is premium AI worth 30 times the price?", { placeholder: "title" });
 s.addText([
   { text: "Using 135,634 human votes to route AI requests to cheaper models", options: { breakLine: true } },
   { text: " ", options: { breakLine: true } },
+  { text: "Anurag Muppala  |  Gunjan Pandey  |  Sandeep Kumar", options: { fontSize: 15, bold: true, color: "FFFFFF", breakLine: true } },
   { text: "OPMGT 565 Business Analytics | Project Group 3 | December 2026", options: { fontSize: 13, color: "A9C7C4" } },
 ], { placeholder: "body" });
 s.addNotes([
@@ -146,7 +147,7 @@ s.addChart(pres.charts.BAR, [
 ], chartBase({ x: 0.4, y: 1.15, w: 5.2, h: 3.9, barDir: "col", barGapWidthPct: 60, chartColors: [HEX.gray, HEX.teal],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "#,##0", dataLabelFontSize: 9, valAxisHidden: true, valGridLine: { style: "none" },
   showLegend: true, legendPos: "t", legendFontFace: "+mn-lt", legendFontSize: 11, legendColor: HEX.ink, showTitle: true, title: "Votes per month, 2025" }));
-const funnel = [["135,634", "votes, 53 models, Apr 16 to Jul 24 2025"], ["44,354", "English, single-turn, decisive votes (market map)"], ["9,000", "Premium vs Budget battles incl. ties (router): 6,150 train, 2,850 test"], ["49 of 52", "models priced from provider pages, each with a source"]];
+const funnel = [["135,634", "votes, 53 models, Apr 16 to Jul 24 2025"], ["44,354", "English, single-turn, decisive votes (market map)"], ["9,000", "Premium vs Budget battles incl. ties (router): 6,150 train, 2,850 test"], ["49 of 52", "analysis models priced, each with a source link"]];
 funnel.forEach((f, i) => {
   const y = 1.2 + i * 0.95;
   card(s, 5.9, y, 3.6, 0.82);
@@ -157,7 +158,7 @@ s.addNotes([
   "WHAT WE DID: The raw data was 7 files, 1.6 GB, with answers nested inside each row. We flattened it into one row per vote: which two models met, who won, the date, the language, the question text and the question tags. We deleted the answer text so the router could never see it.",
   "HOW WE FILTERED: We kept English votes, so our keyword features work. We kept single-turn chats (one question, one answer), so the question fully describes the task. For the quality scores we kept only decisive votes (a clear winner), which gives 44,354 votes. For the router we kept ties, because a tie means the cheap answer was good enough.",
   "HOW TO READ THE CHART: Gray bars are all votes each month. Teal bars are the votes we used. July is held back as the test month.",
-  "PRICES: We built a hand-checked table of July 2025 list prices, with a source link for every model. 49 of 52 models got a price. The 3 without one were experimental models that were never sold.",
+  "PRICES: We built a hand-checked table of July 2025 list prices, with a source link for every model. 49 of 52 models got a price. The 3 without one were experimental models that were never sold. If asked why 53 models but 52 in the price table: Qwen3 Coder appears in only 2 votes, both ties or both bad, so it never enters the analysis.",
   "WHY IT MATTERS: Clean, honest inputs. The test month stays untouched, and the router cannot cheat.",
 ].join("\n\n"));
 
@@ -313,8 +314,8 @@ T(s, [
 s.addNotes([
   "WHAT WE DID: We turned the router's predictions into money. We ranked the July questions by the router's chance that Premium wins. The top share goes to Premium and the rest goes to Budget. For each share we worked out the cost and the quality.",
   "HOW WE SCORE QUALITY: The answer we would have served scores 1 if people preferred it, 0.5 for a tie and 0 if it lost. 95% quality means the average score is at least 95% of what always using Premium would get.",
-  "HOW TO READ THE CHART: Moving left saves money. Moving down loses quality. The green zone is our target. The lines are the random forest, logistic regression, random routing, a rule of thumb (send code, math and complex questions to Premium) and perfect hindsight.",
-  "WHAT IT SHOWS: The random forest reaches 95% quality at 82% of the cost, an 18% saving. Random routing saves 13.5%. The rule of thumb does worse than random. A router with perfect hindsight would save 79%.",
+  "HOW TO READ THE CHART: Moving left saves money. Moving down loses quality. The green zone is our target. The lines are the random forest, logistic regression, random routing and a simple rule that sends the longest questions to Premium. The single marked point is a second rule that sends code, math and complex questions to Premium.",
+  "WHAT IT SHOWS: The random forest reaches 95% quality at 82% of the cost, an 18% saving. Random routing saves 13.5%. The longest-question rule saves only 11.5%, less than random. The code, math and complex rule sends 57% of questions to Premium and still reaches only 87.8% quality, short of the 95% bar. A router with perfect hindsight (not drawn) would save 79%.",
   "WHY IT MATTERS: The prize is large (79%), but the question alone cannot capture most of it. To get closer, a router would need signals beyond the question text. Those are ideas to test, not results we have.",
 ].join("\n\n"));
 
@@ -332,6 +333,7 @@ s.addNotes([
   "THE METHOD, BOOTSTRAP. Why we used it: one test month could be lucky. Input: the 2,850 July battles. What it does: it builds 5,000 new test sets of the same size by drawing battles at random, with repeats allowed. In each one we send the same 76% of questions to Premium, once picked by the router and once picked at random, and compare the quality kept.",
   "WHAT IT SHOWS: The router keeps 95.2% of premium quality and random routing keeps 91.9%, a gain of 3.3 points. The 95% interval runs from +1.0 to +5.5 points, so it never reaches zero. The random forest beats random in 99.8% of the 5,000 test sets, and logistic regression in 96.8%.",
   "WHY IT MATTERS: The edge is small but real. For the same money, users get slightly better answers.",
+  "IF ASKED: On the previous slide, logistic regression saves less than random at 95% quality (11.6% vs 13.5%), because it needs 79% of questions sent to Premium to reach that bar. Here we compare all methods at one fixed share, 76%, where both models beat random. Both statements are true.",
 ].join("\n\n"));
 
 // ================= 13. Switch strategy =================
@@ -345,7 +347,7 @@ table(s, [["Default model", "Cost / 1,000", "Cheapest switch keeping 95%", "Its 
   ["Gemini 2.5 Pro", "$13.59", "o3", "$7.10", "117% / 73%", "48%"],
   ["o3", "$7.10", "none cheaper", "", "", "0%"]],
   0.5, 1.15, 9.0, [1.6, 1.05, 2.15, 0.9, 2.2, 1.1], { fontSize: 11, rowH: 0.36 });
-T(s, "Quality kept = expected vote share vs the default, from Arena scores (over 100% = the cheaper model is expected to win). Top three pass on raw votes too. Not a held-out test: confirm with an A/B test before switching.",
+T(s, "Quality kept = the cheaper model's expected vote share divided by the default's, from Arena scores (over 100% = the cheaper model is expected to win). Top three pass on raw votes too. Not a held-out test: confirm with an A/B test before switching.",
   { x: 0.5, y: 4.15, w: 9.0, h: 0.8, fontSize: 12, color: HEX.mute });
 s.addNotes([
   "WHAT WE DID: We tried a second strategy. Instead of deciding question by question, change the default model once.",
@@ -385,7 +387,7 @@ s.addNotes([
   "WHAT WE DID: We put dollar values on both strategies for a company sending 1 million requests a month.",
   "THE METHOD, MONTE CARLO SIMULATION. Why we used it: the future is uncertain, so one single guess would be misleading. Instead we ran 10,000 possible futures. Inputs we varied: monthly volume (0.8 to 1.2 million requests), future price cuts (0% to 40%), hidden reasoning tokens for the thinking models (1x to 3x, because Arena does not count them) and the mix of request types. What it does: it works out the yearly saving in each future, so we get a range instead of one number.",
   "HOW TO READ THE CHART: Each shape shows the spread of yearly savings for one strategy across the 10,000 futures.",
-  "WHAT IT SHOWS: The router saves about $50K a year (90% range $30K to $81K). Switching Claude Opus 4 to MiniMax M1 saves about $357K ($256K to $485K). The Opus number is so large because Opus 4 is very expensive ($38.69 per 1,000 requests), and the switch removes 96% of that bill. The smaller switches save $62K (Sonnet 4 to Flash-Lite) and $42K (GPT-4.1 to Qwen3).",
+  "WHAT IT SHOWS: The router saves about $50K a year (90% range $30K to $81K). Switching Claude Opus 4 to MiniMax M1 saves about $357K ($256K to $485K). The Opus number is so large because Opus 4 is very expensive ($38.69 per 1,000 requests), and the switch removes about 92% of that bill in the simulation (96% before adding hidden reasoning tokens, since MiniMax M1 is a thinking model). The smaller switches save $62K (Sonnet 4 to Flash-Lite) and $42K (GPT-4.1 to Qwen3).",
   "WHY IT MATTERS: Even the worst case of the Opus switch ($256K) beats the best case of the router ($81K). The risk of switching is quality, not cost, which is why we recommend an A/B test first.",
 ].join("\n\n"));
 
@@ -412,7 +414,7 @@ s.addNotes([
 s = content("Three moves, ranked by payoff", "Close");
 const recs = [
   ["Check your default model first", "If it sits right of the efficient frontier, switching can save 48% to 96% at 95% quality. This is the big lever."],
-  ["Add a simple router second", "A prompt-only router shaves about another 18%, with a measurable and testable quality cost."],
+  ["Add a simple router second", "A prompt-only router saves about 18% against always using Premium, at a quality cost you can measure."],
   ["A/B test on your own traffic", "Arena voters are not your customers. Quality is the real risk, so test before switching fully."],
 ];
 recs.forEach((r, i) => {
@@ -428,7 +430,7 @@ T(s, [{ text: "Limits: ", options: { bold: true } },
 s.addNotes([
   "WHAT TO SAY: Our advice comes in three steps, in order of payoff.",
   "1. Check the default model first. If it sits to the right of the efficient frontier, switching can save 48% to 96% at 95% quality. This is where most of the money is.",
-  "2. Add a simple router second. It takes off about another 18%, and its quality cost can be measured and tested.",
+  "2. Add a simple router second. On its own it saves about 18% against always using Premium, and its quality cost can be measured. We did not test it on top of a switched default, so do not simply add the two savings together.",
   "3. Test on your own traffic. Arena voters are not your customers, and quality is the real risk, so run an A/B test before switching fully.",
   "LIMITS TO STATE OPENLY: Arena questions come from AI enthusiasts (29% involve code), not a company's customers. Switch quality rests on Arena scores, not a held-out test. Hidden reasoning tokens are simulated (1x to 3x), not measured. Mid-2025 prices age fast, but the method carries over to new models.",
 ].join("\n\n"));
