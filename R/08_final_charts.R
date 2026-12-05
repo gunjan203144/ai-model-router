@@ -102,7 +102,11 @@ writeLines(sprintf("depth3_tree_test_auc,%.4f", a3), "output/tables/cart_depth3_
 # ---- Files the Shiny demo needs ----
 # Router policy: send to Budget when the random forest's chance that Premium wins is below the
 # value that sends 24% of July prompts to Budget (the operating point on the cost-quality curve).
-saveRDS(list(rf_threshold = unname(quantile(tp$p_rf, 0.24)), share_budget = 0.24), "shiny/policy.rds")
+# The July scores and the random forest's cost-quality curve let the demo show the share sent to
+# Budget, the quality kept and the savings for any cut-off on the slider.
+rf_curve <- filter(cv, method == "Random forest") |> select(share_premium, quality_pct, cost, savings_pct)
+saveRDS(list(rf_threshold = unname(quantile(tp$p_rf, 0.24)), share_budget = 0.24,
+             july_p_rf = sort(unname(tp$p_rf)), rf_curve = rf_curve), "shiny/policy.rds")
 file.copy("output/tables/market_map.csv", "shiny/market_map.csv", overwrite = TRUE)
 file.copy("R/features.R", "shiny/features.R", overwrite = TRUE)
 cat("Saved Shiny demo files\n")

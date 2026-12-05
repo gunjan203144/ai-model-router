@@ -52,7 +52,9 @@ ui <- fluidPage(
       textAreaInput("prompt", "Your prompt", rows = 7, value = examples[["Code"]]),
       sliderInput("thr", "Send to Budget when the chance Premium wins is below:",
                   min = 0.2, max = 0.7, value = round(pol$rf_threshold, 3), step = 0.005),
-      div(class = "muted", sprintf("Default %.3f = the policy tested in the project (24%% of July prompts to Budget, 18%% savings, 95%% quality).", pol$rf_threshold)),
+      div(class = "muted", sprintf("Default %.3f = the policy tested in the project (24%% of July prompts to Budget, 18%% savings, 95%% quality). Move it right to save more, left to protect quality.", pol$rf_threshold)),
+      br(),
+      numericInput("vol", "Requests per month", value = 1e6, min = 1000, step = 100000),
       hr(),
       strong("Prompt tags (guessed from keywords; correct them if needed)"),
       uiOutput("tagbox")
@@ -60,7 +62,7 @@ ui <- fluidPage(
     mainPanel(width = 7,
       div(class = "card", uiOutput("decision")),
       div(class = "card", uiOutput("why")),
-      div(class = "card", strong("Cost of this choice at 1M requests a month (typical answer lengths, 2025 list prices)"), tableOutput("costs")),
+      div(class = "card", uiOutput("costhead"), tableOutput("costs"), uiOutput("verdict")),
       div(class = "card", strong("Market map: the 10 best-value models"), tableOutput("value"))
     )
   )
@@ -68,6 +70,11 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   observeEvent(input$ex, if (nzchar(input$ex)) updateTextAreaInput(session, "prompt", value = input$ex))
+  # Optional link form: http://localhost:3838/?prompt=your+question opens the app with that prompt
+  observe({
+    q <- parseQueryString(session$clientData$url_search)
+    if (!is.null(q$prompt) && nzchar(q$prompt)) updateTextAreaInput(session, "prompt", value = q$prompt)
+  })
   output$tagbox <- renderUI({
     g <- guess_tags(input$prompt)
     checkboxGroupInput("tags", NULL, choices = setNames(names(tag_labels), tag_labels),
@@ -95,8 +102,21 @@ server <- function(input, output, session) {
           if (to_budget) "Send to a Budget model" else "Send to a Premium model"),
       div(sprintf("Chance the Premium answer would win: %.0f%% (random forest), %.0f%% (logistic regression). Average in training: %.0f%%.",
                   100 * p$rf, 100 * p$lg, 100 * rt$base_rate)),
-      div(class = "muted", sprintf("Prompt type (cluster): %s", p$cluster)))
+      div(class = "muted", sprintf("Prompt type (cluster): %s", p$cluster)),
+      div(sprintf("Cost of this one request: %s on the chosen model (Premium about $%.4f, Budget about $%.4f, %.0fx cheaper).",
+                  if (to_budget) sprintf("$%.4f", rt$cheap_cost) else sprintf("$%.4f", rt$prem_cost),
+                  rt$prem_cost, rt$cheap_cost, rt$prem_cost / rt$cheap_cost)))
   })
+  # The slider's cut-off, applied to the July test month: what share goes to Budget, and what that
+  # share kept in quality and saved in cost on the random forest's cost-quality curve.
+  policy_now <- reactive({
+    sb <- mean(pol$july_p_rf < input$thr)
+    row <- pol$rf_curve[which.min(abs(pol$rf_curve$share_premium - (1 - sb))), ]
+    list(sb = sb, quality = row$quality_pct, cost = row$cost, savings = row$savings_pct)
+  })
+  vol <- reactive(if (is.numeric(input$vol) && !is.na(input$vol) && input$vol > 0) input$vol else 1e6)
+  output$costhead <- renderUI(strong(sprintf("Yearly cost at %s requests a month (July test month, 2025 list prices)",
+                                             format(vol(), big.mark = ",", scientific = FALSE))))
   output$why <- renderUI({
     x <- feats(); tf <- text_features(input$prompt)
     tagList(strong("What the router sees (prompt only, never the answers)"),
@@ -105,14 +125,24 @@ server <- function(input, output, session) {
         tags$li(sprintf("Tags on: %s", if (length(input$tags)) paste(tag_labels[input$tags], collapse = ", ") else "none")),
         tags$li(sprintf("Code block: %s; question mark: %s; digits: %.0f%% of characters",
                         ifelse(tf$has_codeblock == 1, "yes", "no"), ifelse(tf$has_question == 1, "yes", "no"), 100 * tf$digit_share))),
-      div(class = "muted", "Honest caveat: on the July test month the router's AUC was only 0.53. It beats random routing, but a prompt alone says little about which model people will prefer."))
+      div(class = "muted", "Honest caveat: on the July test month this random forest's AUC was only 0.53 (0.54 for logistic regression, 0.5 is a coin flip). It beats random routing, but a prompt alone says little about which model people will prefer."))
   })
   output$costs <- renderTable({
-    yr <- 12e6
-    data.frame(Option = c("Always Premium", "Always Budget", "Router policy (24% Budget)"),
-               `Cost per 1,000 requests` = sprintf("$%.2f", 1000 * c(rt$prem_cost, rt$cheap_cost, 0.76 * rt$prem_cost + 0.24 * rt$cheap_cost)),
-               `Cost per year` = sprintf("$%s", format(round(yr * c(rt$prem_cost, rt$cheap_cost, 0.76 * rt$prem_cost + 0.24 * rt$cheap_cost)), big.mark = ",")),
+    yr <- 12 * vol(); pn <- policy_now()
+    cost <- c(rt$prem_cost, rt$cheap_cost, pn$cost)
+    data.frame(Option = c("Always Premium", "Always Budget", sprintf("Router at cut-off %.3f", input$thr)),
+               `Sent to Budget` = sprintf("%.0f%%", 100 * c(0, 1, pn$sb)),
+               `Quality kept` = sprintf("%.1f%%", c(100, 100 * rt$Qc / rt$Qp, pn$quality)),
+               `Cost per year` = sprintf("$%s", formatC(round(yr * cost), format = "d", big.mark = ",")),
+               `Savings vs Premium` = sprintf("%.0f%%", 100 * (1 - cost / rt$prem_cost)),
                check.names = FALSE)
+  })
+  output$verdict <- renderUI({
+    pn <- policy_now(); ok <- pn$quality >= 95
+    div(class = paste("muted"), HTML(sprintf(
+      "<b class='%s'>%s</b> the 95%% quality bar. This cut-off saves <b>$%s a year</b> against always using Premium. Quality kept = the router's average vote score on July prompts divided by always-Premium's.",
+      if (ok) "bud" else "prem", if (ok) "Meets" else "Misses",
+      format(round(12 * vol() * (rt$prem_cost - pn$cost)), big.mark = ",", scientific = FALSE))))
   })
   output$value <- renderTable({
     v <- head(mm[order(-mm$value_resid), c("model", "tier", "score", "cost_1k")], 10)

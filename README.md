@@ -43,7 +43,7 @@ Switching saves far more than routing.
 6. **Router.** Trained logistic regression, CART (cross-validated) and a random forest on April to June 2025. Tested on July 2025, a month the models never saw.
 7. **Evaluation.** Built cost-quality curves against premium-only, budget-only, random and rule-based routing, plus a perfect-hindsight upper bound. Bootstrapped the router against random routing.
 8. **Strategy and simulation.** Ran a model-switch analysis, a cheap-only "upgrade" analysis, and a 10,000-draw Monte Carlo simulation of annual savings. The simulation varies request mix, traffic, price cuts and hidden reasoning tokens.
-9. **Interactive demo.** Built a Shiny app that routes a typed prompt, explains why, and shows the cost.
+9. **Interactive cost tool.** Built a Shiny app that routes a typed prompt, explains why, and shows the cost. You can change the prompt, its tags, the routing cut-off and the monthly volume. The app then shows the yearly bill for always-Premium, always-Budget and the router, the quality kept on the July test month, and whether the 95% quality bar is met.
 
 ## Validation safeguards
 

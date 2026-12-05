@@ -102,14 +102,16 @@ stat(s, 6.65, 1.2, 2.85, "48–96%", "saved by switching the default to a fronti
 T(s, [
   { text: "Hypothesis: keep at least 95% of premium quality and cut spend by at least 40%.", options: { bold: true, breakLine: true } },
   { text: "Per-prompt routing alone: not met (18%).  Switching to a frontier model: met for 6 of 7 popular defaults.", options: { breakLine: true } },
-  { text: "Monte Carlo, 1M requests a month: router about $50K a year; switching Claude Opus 4 to MiniMax M1 about $357K a year." },
-], { x: 0.5, y: 3.05, w: 9.0, h: 1.4, fontSize: 14, paraSpaceAfter: 6 });
+  { text: "Monte Carlo, 1M requests a month: router about $50K a year; switching Claude Opus 4 to MiniMax M1 about $357K a year.", options: { breakLine: true } },
+  { text: "We also built a live tool: type any prompt and see the model it needs and the yearly bill.", options: { bold: true, color: HEX.teal } },
+], { x: 0.5, y: 3.0, w: 9.0, h: 1.9, fontSize: 14, paraSpaceAfter: 6 });
 s.addNotes([
   "WHAT TO SAY: We give the answer first, in three numbers.",
   "47%: When a premium model faced a budget model, the premium answer was clearly better only 47% of the time. In the other 53% the budget answer tied or won, and the budget model costs about 30 times less.",
   "18%: Our router is a small model that reads the question and decides which AI should answer it. It saves 18% while keeping 95% of premium quality. That beats picking at random (13.5%), but it misses our 40% target.",
   "48% to 96%: Simply replacing an overpriced default model with a cheaper model of similar quality saves 48% to 96%.",
   "WHY IT MATTERS: Our hypothesis was 95% of the quality for at least 40% less money. Routing alone does not get there. Picking the right default model does, for 6 of the 7 popular models we checked. So the first question a company should ask is which model it uses by default, not how clever its routing is.",
+  "THE TOOL: We also turned the router into a live tool. A manager types a prompt and sees which model it needs, what it costs and the yearly bill for their own volume. We demo it near the end (slides 16 and 17).",
 ].join("\n\n"));
 
 // ================= 3. Question and rules =================
@@ -391,26 +393,66 @@ s.addNotes([
   "WHY IT MATTERS: Even the worst case of the Opus switch ($256K) beats the best case of the router ($81K). The risk of switching is quality, not cost, which is why we recommend an A/B test first.",
 ].join("\n\n"));
 
-// ================= 16. Demo =================
-pres.addSection({ title: "Close" });
-s = content("Type a question and see which model gets it, and why", "Close");
-s.addImage({ path: FIG("09_shiny_demo.jpg"), x: 0.4, y: 1.1, w: 6.2, h: 3.85, altText: "Screenshot of the Shiny router demo sending a translation prompt to a Budget model" });
+// ================= 16. The tool =================
+pres.addSection({ title: "The tool" });
+s = content("Our tool: type a prompt, get the right model and a yearly bill", "The tool");
+const shotW = 6.1, shotH = shotW * 1340 / 2800;
+s.addShape(pres.shapes.RECTANGLE, { x: 0.38, y: 1.08, w: shotW + 0.04, h: shotH + 0.04, fill: { color: "D5DEDD" }, line: { color: "D5DEDD" } });
+s.addImage({ path: FIG("09_shiny_demo.jpg"), x: 0.4, y: 1.1, w: shotW, h: shotH, altText: "Screenshot of the router tool sending a translation prompt to a Budget model, with the yearly cost table" });
+// markers on the screenshot: amber = what you change, teal = what you get
+const marks = [[1, 0.0, 1.5, HEX.amber], [2, 0.0, 2.2, HEX.amber], [3, 0.0, 2.88, HEX.amber], [4, 0.0, 3.3, HEX.amber], ["A", 6.52, 1.25, HEX.teal], ["B", 6.52, 2.62, HEX.teal]];
+marks.forEach(([n, x, y, c]) => numDot(s, x, y, n, c));
 T(s, [
-  { text: "Demo script (1 minute)", options: { bold: true, color: HEX.deep, breakLine: true } },
-  { text: "\"hi\": 3% Premium win chance, goes to Budget", options: { bullet: true, breakLine: true } },
-  { text: "Short translation: 18%, Budget", options: { bullet: true, breakLine: true } },
-  { text: "Buggy code example: 57%, Premium", options: { bullet: true, breakLine: true } },
-  { text: "Move the slider to show the cost and quality trade-off", options: { bullet: true, breakLine: true } },
-  { text: " ", options: { breakLine: true, fontSize: 6 } },
-  { text: "Run: shiny::runApp(\"shiny\")", options: { fontFace: "Courier New", fontSize: 11 } },
-], { x: 6.8, y: 1.15, w: 2.75, h: 3.8, fontSize: 12.5, paraSpaceAfter: 3 });
+  { text: "What you change", options: { bold: true, color: HEX.amber, breakLine: true } },
+  { text: "1  Your prompt", options: { breakLine: true } },
+  { text: "2  Cut-off: prompts whose chance of a Premium win is below it go to Budget", options: { breakLine: true } },
+  { text: "3  Requests per month", options: { breakLine: true } },
+  { text: "4  Prompt tags: guessed for you, fix them if wrong", options: { breakLine: true } },
+  { text: " ", options: { breakLine: true, fontSize: 5 } },
+  { text: "What you get", options: { bold: true, color: HEX.teal, breakLine: true } },
+  { text: "A  Budget or Premium, the chance Premium wins, and the cost of this one request", options: { breakLine: true } },
+  { text: "B  Yearly bill, quality kept and savings, with a pass or fail on the 95% bar" },
+], { x: 7.05, y: 1.1, w: 2.55, h: 3.95, fontSize: 11.5, paraSpaceAfter: 3 });
+T(s, "Example: \"Translate good morning into Spanish\" has an 18% chance of a Premium win, so it goes to Budget at $0.0006 instead of $0.0182.",
+  { x: 0.4, y: shotH + 1.25, w: shotW, h: 0.6, fontSize: 11.5, color: HEX.mute });
 s.addNotes([
-  "WHAT IT IS: A Shiny app, R's tool for building interactive web pages. You type a question. The app computes the same features the router was trained on, places the question in one of the six types, runs the random forest and shows the chance that Premium would win, the decision and the cost per year.",
-  "DEMO SCRIPT (about 1 minute): Switch to the live app. Type hi: 3% chance, it goes to Budget. A short translation: 18%, Budget. The buggy code example: 57%, Premium. Then move the slider to show how the cut-off trades cost against quality.",
-  "WHY IT MATTERS: It makes the model concrete. A manager can see exactly what the router looks at and why it decided. The app also shows the honest caveat on screen: the AUC is only about 0.53, so this is a modest helper, not magic.",
+  "WHAT WE BUILT: Besides the analysis, we built a working tool in R Shiny (R's way of making a small interactive web page). It turns our router into something a manager can use: type a prompt and see which model it should go to, why, and what that choice costs a year.",
+  "WHAT YOU CAN CHANGE (the amber numbers): 1. The prompt itself. 2. The cut-off slider. The router gives every prompt a chance that the Premium answer would win. If that chance is below the cut-off, the prompt goes to Budget. 3. Requests per month, so the bill matches your company's size. 4. The prompt tags, such as code, math or creative writing. The app guesses them from keywords, and you can tick or untick them.",
+  "WHAT YOU GET (the teal letters): A. The decision, Budget or Premium, with the chance that Premium wins and the cost of this one request. B. A yearly cost table for three options: always Premium, always Budget, and our router at the cut-off you picked. It shows the share of prompts sent to Budget, the quality kept, the yearly cost and the savings, and says whether you still meet the 95% quality bar.",
+  "HOW TO READ THE CHANCE: Treat the chance that Premium wins as a rough signal, not a promise. The router's AUC is only about 0.53 (slide 10), so it is better than a coin flip, but not by much.",
+  "HOW THE NUMBERS ARE MADE: The decision comes from the random forest trained on April to June. The yearly table applies your cut-off to the 13,918 July test prompts, so the quality and savings are measured on a month the model never saw. Costs use 2025 list prices and typical answer lengths.",
+  "DEMO SCRIPT (about 1 minute): Type hi: 3% chance, Budget. Type a short translation: 18%, Budget. Pick the buggy code example: 57%, Premium. Then move the slider right and watch the savings go up and the quality kept go down.",
+  "IF ASKED WHY THE TOOL SAYS $40K BUT SLIDE 15 SAYS $50K: The tool shows one July estimate at today's list prices. The Monte Carlo on slide 15 also varies volume, future price cuts and hidden reasoning tokens, which make Premium more expensive, so its middle estimate is a bit higher.",
 ].join("\n\n"));
 
-// ================= 17. Recommendations =================
+// ================= 17. Using the tool to decide =================
+s = content("The cut-off is a dial: more savings means less quality", "The tool");
+table(s, [["Cut-off", "To Budget", "Quality", "Saved/yr*", "95% bar"],
+  ["0.300", "15%", "97.4%", "$23K", "Meets"],
+  ["0.346 (our setting)", "24%", "95.2%", "$40K", "Meets"],
+  ["0.400", "36%", "90.6%", "$66K", "Misses"],
+  ["0.450", "51%", "85.4%", "$94K", "Misses"],
+  ["0.500", "64%", "81.4%", "$122K", "Misses"]],
+  0.5, 1.2, 5.2, [1.6, 0.95, 0.85, 0.95, 0.85], { fontSize: 12, rowH: 0.42 });
+s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 1.2 + 2 * 0.42, w: 5.2, h: 0.42, fill: { type: "none" }, line: { color: HEX.amber, width: 2 } });
+T(s, "*At 1M requests a month, July test month. Saving 40% or more needs a cut-off near 0.45, where quality drops to 85%. That is why routing alone misses our target.",
+  { x: 0.5, y: 3.85, w: 5.0, h: 1.0, fontSize: 11.5, color: HEX.mute });
+card(s, 5.85, 1.2, 3.65, 3.75, HEX.deep);
+T(s, [
+  { text: "How a manager uses it", options: { bold: true, color: "A9C7C4", fontSize: 14, breakLine: true } },
+  { text: "1. Pick your quality floor, say 95% of always-Premium. Slide the cut-off up until the tool says \"Misses\", then step back. That is your safe saving.", options: { breakLine: true } },
+  { text: "2. Enter your volume. Compare the yearly saving with the cost of building and running a router. If the router costs more, skip it.", options: { breakLine: true } },
+  { text: "3. Check the best-value list. If your default model is not on it, switch the default first. That saves far more (slide 15)." },
+], { x: 6.05, y: 1.35, w: 3.3, h: 3.5, fontSize: 13, color: HEX.white, paraSpaceAfter: 10 });
+s.addNotes([
+  "WHAT THIS SLIDE SHOWS: The cut-off slider is a dial between saving money and keeping quality. Each row is one slider setting, applied to the July test prompts at 1 million requests a month.",
+  "HOW TO READ THE TABLE: At 0.300 the router sends 15% of prompts to Budget, keeps 97.4% of premium quality and saves about $23K a year. At our setting, 0.346 (boxed), it sends 24% to Budget, keeps 95.2% and saves about $40K. Push the dial to 0.450 and you save about $94K, which is over 40%, but quality falls to 85.4%. So routing alone cannot give both 95% quality and 40% savings. That is our hypothesis result in one table.",
+  "HOW TO USE IT TO DECIDE: First, set the quality floor your business can accept. Move the slider up until the tool says Misses, then step back one notch: that is the most you can safely save. Second, type in your own monthly volume. The yearly saving tells you whether a router is worth building at all. If it would cost more in engineering time than it saves, do not build it. Third, look at the best-value list in the tool. If your current default model is not there, switching the default is the bigger win, as slide 15 showed.",
+  "WHY IT MATTERS: The tool turns our analysis into a decision a manager can make in a few minutes, with their own volume and their own quality bar, instead of trusting one number from us.",
+].join("\n\n"));
+
+// ================= 18. Recommendations =================
+pres.addSection({ title: "Close" });
 s = content("Three moves, ranked by payoff", "Close");
 const recs = [
   ["Check your default model first", "If it sits right of the efficient frontier, switching can save 48% to 96% at 95% quality. This is the big lever."],
@@ -441,7 +483,7 @@ s.addText("Pay for Premium only where it wins", { placeholder: "title" });
 s.addText([
   { text: "Premium wins about half the time, and the question alone rarely tells you which half. Pick a good-value default first, then let a router fine-tune.", options: { breakLine: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "Code, data steps and a full Q&A guide are in the project folder.", options: { fontSize: 13, color: "A9C7C4" } },
+  { text: "Try our router tool: type a prompt, set your volume and see the yearly bill.", options: { fontSize: 13, color: "A9C7C4" } },
 ], { placeholder: "body" });
 s.addNotes([
   "WHAT TO SAY: Premium wins about half the time, and the question alone rarely tells you which half. So pick a good-value default model first, then let a simple router fine-tune.",
