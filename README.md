@@ -86,6 +86,7 @@ Requirements: R (tested on 4.6.1) with `arrow`, `dplyr`, `tidyr`, `jsonlite`, `t
    Rscript R/06_switch_and_monte_carlo.R
    Rscript R/07_router_vs_random_bootstrap.R
    Rscript R/08_final_charts.R
+   Rscript R/09_slide_figures.R
    ```
 3. Launch the demo:
    ```r
