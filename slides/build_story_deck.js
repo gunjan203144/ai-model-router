@@ -738,31 +738,48 @@ notes(s, [
 s = pres.addSlide({ sectionTitle: "Close" });
 s.background = { color: HEX.white };
 s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 5.2, h: 5.625, fill: { color: HEX.teal }, line: { color: HEX.teal } });
+T(s, "Thank you", { x: 0.6, y: 1.55, w: 4.4, h: 1.3, fontSize: 56, bold: true, color: HEX.white, fontFace: "Cambria", valign: "bottom" });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 3.05, w: 1.4, h: 0.08, fill: { color: "F2C14E" }, line: { color: "F2C14E" } });
-T(s, "Thank you", { x: 0.6, y: 1.25, w: 4.4, h: 1.2, fontSize: 52, bold: true, color: HEX.white, fontFace: "Cambria", valign: "bottom" });
-T(s, "Pay for Premium only where it wins.", { x: 0.6, y: 2.45, w: 4.4, h: 0.55, fontSize: 18, color: HEX.white, italic: true });
-T(s, [
-  { text: "Anurag Muppala", options: { breakLine: true } },
-  { text: "Gunjan Pandey", options: { breakLine: true } },
-  { text: "Sandeep Kumar" },
-], { x: 0.6, y: 3.35, w: 4.4, h: 1.2, fontSize: 16, bold: true, color: HEX.white, paraSpaceAfter: 2 });
-T(s, "OPMGT 565 | Project Group 3", { x: 0.6, y: 4.75, w: 4.4, h: 0.35, fontSize: 13, color: "D9ECEA" });
-T(s, "Questions?", { x: 5.65, y: 0.95, w: 3.9, h: 0.9, fontSize: 40, bold: true, color: HEX.deep, fontFace: "Cambria" });
-T(s, "Ask us about any part of the project:", { x: 5.65, y: 1.85, w: 3.9, h: 0.4, fontSize: 15, color: HEX.mute });
-[["The data", "135,634 blind votes"], ["The router", "what it reads, AUC 0.54"], ["The savings", "43% vs 48% to 96%"], ["The tool", "try your own prompt"]].forEach((q, i) => {
-  const y = 2.35 + i * 0.62;
-  numDot(s, 5.65, y + 0.03, i + 1, i % 2 ? HEX.amber : HEX.teal, 0.4);
-  T(s, [{ text: q[0] + ": ", options: { bold: true, color: HEX.deep } }, { text: q[1] }], { x: 6.2, y, w: 3.4, h: 0.46, fontSize: 15, valign: "middle" });
-});
-T(s, "Code and results: github.com/gunjan203144/ai-model-router", { x: 5.65, y: 4.95, w: 4.0, h: 0.35, fontSize: 11, color: HEX.mute });
+T(s, "Anurag Muppala  |  Gunjan Pandey  |  Sandeep Kumar", { x: 0.6, y: 3.3, w: 4.4, h: 0.45, fontSize: 14, bold: true, color: HEX.white });
+T(s, "Any questions?", { x: 5.7, y: 2.0, w: 3.9, h: 1.0, fontSize: 40, bold: true, color: HEX.deep, fontFace: "Cambria", valign: "middle" });
+s.addShape(pres.shapes.RECTANGLE, { x: 5.75, y: 3.05, w: 1.4, h: 0.08, fill: { color: HEX.amber }, line: { color: HEX.amber } });
 notes(s, [
   "TIME: about 0:10 (slide 28 of 28; whole talk 15 minutes).",
-  "WHAT TO SAY: Thank you. We are happy to take questions on the data, the router, the savings or the tool.",
-  "Q&A MAP: data and method questions go to the speaker of slides 3 to 13; router and savings questions to the speaker of slides 14 to 21; the tool and recommendations to the speaker of slides 25 to 27. The appendix slides after this one hold extra detail.",
+  "WHAT TO SAY: Thank you. We are happy to take any questions.",
+  "DURING Q&A: move to the next slide (29, project at a glance). It keeps the key numbers and the GitHub link on screen while we answer.",
+  "Q&A MAP: data and method questions go to the speaker of slides 3 to 13; router and savings questions to the speaker of slides 14 to 21; the tool and recommendations to the speaker of slides 25 to 27. The appendix slides hold extra detail.",
+]);
+
+// ================= 29. At a glance =================
+s = content("Project at a glance: data, results and code", "Close");
+const glance = [
+  ["The data", HEX.teal, [["135,634", "blind votes, 53 models"], ["Apr 16 to Jul 24", "2025, Chatbot Arena"], ["44,354", "clean comparisons"], ["49 of 52", "models priced, July 2025"]]],
+  ["Key results", HEX.amber, [["47%", "Premium wins vs Budget"], ["57%", "win chance for 10x the price"], ["0.54", "router AUC (0.5 = coin flip)"], ["43%", "best router savings at 94.8%"]]],
+  ["Savings", HEX.teal, [["48% to 96%", "by switching the default (6 of 7)"], ["$357K", "a year: Opus 4 to MiniMax M1"], ["$50K", "a year: question-only router"], ["526K", "requests a month to repay a router"]]],
+];
+glance.forEach((g, c) => {
+  const x = 0.5 + c * 3.07;
+  accentCard(s, x, 1.15, 2.9, 3.3, g[1]);
+  T(s, g[0], { x: x + 0.25, y: 1.25, w: 2.55, h: 0.4, fontSize: 16, bold: true, color: g[1] });
+  g[2].forEach((r, k) => {
+    const y = 1.7 + k * 0.67;
+    T(s, r[0], { x: x + 0.25, y, w: 2.55, h: 0.32, fontSize: 16, bold: true, color: HEX.deep, fontFace: "Cambria" });
+    T(s, r[1], { x: x + 0.25, y: y + 0.3, w: 2.55, h: 0.32, fontSize: 12, color: HEX.ink });
+  });
+});
+T(s, [
+  { text: "Code, data steps and results: ", options: { bold: true } },
+  { text: "github.com/gunjan203144/ai-model-router", options: { color: HEX.teal, bold: true, hyperlink: { url: "https://github.com/gunjan203144/ai-model-router" } } },
+], { x: 0.5, y: 4.55, w: 9.0, h: 0.32, fontSize: 14 });
+T(s, "Data: huggingface.co/datasets/lmarena-ai/arena-human-preference-140k  |  Try the tool: shiny::runApp(\"shiny\")", { x: 0.5, y: 4.87, w: 9.0, h: 0.3, fontSize: 12, color: HEX.mute });
+notes(s, [
+  "REFERENCE SLIDE: leave this on screen during questions.",
+  "WHERE EACH NUMBER COMES FROM: 135,634 votes, 53 models, April 16 to July 24 2025 (slide 3). 44,354 clean comparisons (slide 4). 49 of 52 models priced (slide 3). Premium wins 47% (46.9%) of blind votes against Budget (slide 13). 10x the price buys 49 points, a 57% win chance (slide 11). Router AUC about 0.54 (slide 16). Best router: Anurag's pair-aware logistic regression, 42.9% savings at 94.8% quality (slide 18). Switching the default saves 48% to 96% for 6 of 7 popular models (slide 20). Opus 4 to MiniMax M1 saves about $357K a year and the question-only router about $50K a year at 1M requests a month (slide 21). A router breaks even at about 526,000 requests a month under illustrative costs of $60,000 a year plus $0.20 per 1,000 requests (slide 19).",
+  "LINKS: The GitHub repository is public and holds the R pipeline, the result tables, the Shiny tool, Anurag's validation study and this deck. The raw data is the public LMArena dataset on Hugging Face.",
 ]);
 
 pres.addSection({ title: "Appendix" });
-// ================= 29. Appendix =================
+// ================= 30. Appendix =================
 s = pres.addSlide({ masterName: "TITLE_LIGHT", sectionTitle: "Appendix" });
 s.addText("Appendix", { placeholder: "title" });
 s.addText([{ text: "Extra detail for questions: bootstrap test, cheap-only companies, the cut-off dial, the cost-aware rule, and our research sources.", options: {} }], { placeholder: "body" });
@@ -770,7 +787,7 @@ notes(s, [
   "APPENDIX SLIDE: do not present. Use only if asked.",
 ]);
 
-// ================= 30. Bootstrap =================
+// ================= 31. Bootstrap =================
 s = content("Same share on Premium, 3.3 points more quality", "Appendix");
 stat(s, 0.5, 1.2, 2.85, "95.2%", "quality kept by our router with 76% of questions on Premium", HEX.teal);
 stat(s, 3.575, 1.2, 2.85, "91.9%", "quality kept by random routing at the same 76%", HEX.mute);
@@ -789,7 +806,7 @@ notes(s, [
   "WHY IT MATTERS: The edge is small but real. For about the same money, users get slightly better answers.",
 ]);
 
-// ================= 31. Mirror =================
+// ================= 32. Mirror =================
 s = content("Cheap-only? Upgrade the riskiest 20% first", "Appendix");
 s.addChart(pres.charts.BAR, [
   { name: "Router picks", labels: ["10%", "20%", "30%", "50%"], values: [15.1, 32.5, 39.9, 61.2] },
@@ -812,7 +829,7 @@ notes(s, [
   "WHY IT MATTERS: The problem is real both ways. All-premium overpays; all-cheap gives up a third of the quality. For a cheap-only company, the router is a sensible way to choose upgrades, but the better first move is a cheap model that sits on the efficient frontier, such as Gemini 2.5 Flash-Lite or Qwen3-235B. Same lesson: fix the default first.",
 ]);
 
-// ================= 32. Using the tool =================
+// ================= 33. Using the tool =================
 s = content("The cut-off is a dial: more savings, less quality", "Appendix");
 table(s, [["Cut-off", "To Budget", "Quality", "Saved/yr", "95% bar"],
   ["0.300", "15%", "97.4%", "$23K", "Meets"],
@@ -839,7 +856,7 @@ notes(s, [
   "HOW TO USE IT TO DECIDE: First, set the quality floor your business can accept. Raise the slider until the tool says Misses, then step back one notch: that is the most you can safely save. Second, type your own monthly volume; if a router would cost more in engineering time than it saves, do not build it. Third, look at the best-value list in the tool; if your current default is not there, switching the default is the bigger win (slide 20).",
 ]);
 
-// ================= 33. How the cost-aware rule decides =================
+// ================= 34. How the cost-aware rule decides =================
 s = content("How the cost-aware rule values an upgrade", "Appendix");
 [["Estimate the benefit", "From past votes, how much would serving Premium raise the vote score? A tie means no gain."],
  ["Estimate the bill", "From prices, prompt tokens and each model's usual answer length. Divide the benefit by the extra dollars."],
@@ -858,7 +875,7 @@ notes(s, [
   "WHY IT MATTERS: It is the strongest saver we found, and it still missed the 95% bar on new traffic.",
 ]);
 
-// ================= 34. Sources =================
+// ================= 35. Sources =================
 s = content("Sources", "Appendix");
 T(s, [
   { text: "Data", options: { bold: true, color: HEX.deep, breakLine: true } },
