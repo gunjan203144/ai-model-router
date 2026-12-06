@@ -111,22 +111,22 @@ notes(s, [
 // ================= 2. Answer first =================
 s = content("Fix the default model before building a router", "Opening");
 stat(s, 0.5, 1.2, 2.85, "47%", "of blind Premium vs Budget votes go to Premium. The rest: Budget wins, tie or both bad.", HEX.teal);
-stat(s, 3.575, 1.2, 2.85, "4–18%", "saved by routing on the question alone, in two tests. Short of the 40% target.", HEX.amber);
+stat(s, 3.575, 1.2, 2.85, "43%", "saved by our best router at 94.8% quality, just under the bar. Question alone: 4% to 18%.", HEX.amber);
 stat(s, 6.65, 1.2, 2.85, "48–96%", "saved by switching the default to a cheaper model with 95% of its quality.", HEX.teal);
 T(s, [
   { text: "Hypothesis: keep 95% of premium quality and cut spend by 40% or more.", options: { bold: true, breakLine: true } },
-  { text: "Routing each question: not met.  Switching the default: met for 6 of 7 popular models.", options: { breakLine: true } },
+  { text: "Routing: close, not met (best: 43% at 94.8%).  Switching the default: met for 6 of 7.", options: { breakLine: true } },
   { text: "We also built a live tool: type a prompt and see the right model and the yearly bill.", options: { bold: true, color: HEX.teal } },
 ], { x: 0.5, y: 3.45, w: 9.0, h: 1.65, fontSize: 17, paraSpaceAfter: 8 });
 notes(s, [
   "TIME: about 1:15 (slide 2 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: We give the answer first, in three numbers.",
   "47%: In a blind vote between a Premium model and a Budget model, people picked the Premium answer only 47% of the time. In the other 53% the Budget answer won (27%) or there was no clear winner (26%, tie or both bad). Careful: do not say the cheap model won 53%. It won 27%.",
-  "4% TO 18%: Our router reads the question and decides which AI should answer. In our first test it saved 18% at 95% quality (random routing: 13.5%). In Anurag's stricter re-test, with every choice frozen before July, question-only routers saved 4% to 13%. Either way it misses our 40% target.",
+  "43% (AND 4% TO 18%): A router decides, question by question, which AI should answer. Routers that read only the question saved 18% in our first test (random routing: 13.5%) and 4% to 13% in Anurag's stricter re-test. Anurag's best router also knows which two models are being compared; it saved 42.9% at 94.8% quality, just 0.2 points under our 95% bar. So routing comes close but does not meet the hypothesis.",
   "48% to 96%: Replacing an overpriced default with a cheaper model of nearly the same quality saves 48% to 96%.",
   "WHERE THE NUMBERS COME FROM. 47%: 9,000 English, single-question votes where a Premium-tier model met a Budget-tier model, April to July (Premium won 46.9%, Budget won 27.3%, tie or both bad 25.9%). 18%: the router on the unseen July month; it can send 24% of questions to Budget and still keep 95.2% of quality, which cuts cost by 18.3% (slide 10). It saves less than the 24% it moves, likely because the questions it keeps on Premium have longer, costlier answers (we did not test this directly). 48% to 96%: the switch table (slide 13), savings = 1 minus the cheaper model's cost divided by the default's cost. Claude Opus 4 to MiniMax M1 is $38.69 to $1.47 per 1,000 requests, so 96%. Gemini 2.5 Pro to o3 is $13.59 to $7.10, so 48%. The 7th model, o3, has no cheaper near-equal.",
-  "WHY IT MATTERS: Routing alone does not reach the target. Picking the right default model does. So the first question for a company is which model it uses by default, not how clever its routing is.",
-  "STRESS TEST: Anurag re-ran the router with every choice frozen before July (slide 11). Question-only routers saved 4% to 13%, and no router kept 95% quality while saving 40%. Same conclusion.",
+  "WHY IT MATTERS: The best router comes close to the target but does not reach it, and its edge comes from knowing which models are paired, which is really the default-model choice. Picking the right default model does reach the target. So the first question for a company is which model it uses by default, not how clever its routing is.",
+  "STRESS TEST: Anurag re-ran the routers with every choice frozen before July (slide 11). Question-only routers saved 4% to 13%; his pair-aware router saved 42.9% at 94.8% quality. No router kept 95% quality while saving 40%.",
   "THE TOOL: We turned the router into a live tool. We demo it on slide 15.",
 ]);
 
@@ -333,31 +333,29 @@ notes(s, [
 ]);
 
 // ================= 11. Frozen re-test (Anurag) =================
-s = content("Stricter re-test: no router hits 95% and 40%", "Router");
-table(s, [["Router (what it reads)", "Quality kept", "Savings"],
-  ["Random (nothing)", "94.9%", "11.9%"],
-  ["Forest (question only)", "99.2%", "4.4%"],
-  ["Logistic (question only)", "93.6%", "12.6%"],
-  ["Logistic (question + model pair)", "94.8%", "42.9%"],
-  ["Rule chosen in June (pair + prices)", "91.7%", "57.0%"]],
-  0.5, 1.2, 5.6, [3.2, 1.2, 1.2], { fontSize: 15, rowH: 0.5 });
-T(s, "Fit Apr to May, calibrate Jun 1 to 15, choose Jun 16 to 30, then test once on 1,036 July votes. Re-test by Anurag Muppala.",
-  { x: 0.5, y: 4.3, w: 5.6, h: 0.75, fontSize: 14, color: HEX.mute });
-accentCard(s, 6.35, 1.2, 3.15, 3.85, HEX.amber);
+s = content("Stricter re-test: best router saves 43% at 94.8%", "Router");
+table(s, [["Router", "What it reads", "Quality kept", "Savings", "Meets 95% and 40%?"],
+  ["Random", "Nothing", "94.8%", "11.9%", "No"],
+  ["Forest", "Question only", "99.2%", "4.4%", "Quality yes, savings no"],
+  ["Logistic", "Question only", "93.6%", "12.6%", "No"],
+  ["Pair-aware logistic", "Question + which two models", "94.8%", "42.9%", "Misses quality by 0.2"],
+  ["Rule chosen in June", "Pair + prices", "91.7%", "57.0%", "Savings yes, quality no"]],
+  0.5, 1.15, 9.0, [1.95, 2.55, 1.2, 1.0, 2.3], { fontSize: 14, rowH: 0.43 });
+s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 1.15 + 4 * 0.43, w: 9.0, h: 0.43, fill: { type: "none" }, line: { color: HEX.amber, width: 3 } });
 T(s, [
-  { text: "What it shows", options: { bold: true, color: HEX.deep, fontSize: 17, breakLine: true } },
-  { text: "Reading the question saves only 4% to 13%.", options: { bullet: true, breakLine: true } },
-  { text: "Knowing which two models are paired saves 43% to 57%, but quality slips below 95%.", options: { bullet: true, breakLine: true } },
-  { text: "The June pick kept 97.8% in June but 91.7% in July.", options: { bullet: true, breakLine: true } },
-  { text: "The model choice matters more than the question.", options: { bullet: true, bold: true } },
-], { x: 6.6, y: 1.35, w: 2.8, h: 3.6, fontSize: 14, paraSpaceAfter: 6 });
+  { text: "Closest to the target: ", options: { bold: true, color: HEX.deep } },
+  { text: "43% savings at 94.8% quality. Its edge comes from knowing which models are paired, which is the default-model choice. The June pick kept 97.8% in June but 91.7% in July." },
+], { x: 0.5, y: 3.88, w: 9.0, h: 0.8, fontSize: 15 });
+T(s, "All choices frozen before July: fit Apr to May, calibrate Jun 1 to 15, choose Jun 16 to 30, test once on 1,036 July votes. Re-test by Anurag Muppala.",
+  { x: 0.5, y: 4.68, w: 9.0, h: 0.5, fontSize: 13, color: HEX.mute });
 notes(s, [
   "TIME: about 1:00 (slide 11 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: Our teammate Anurag stress-tested our router. In our first study we picked the operating point by looking at the July results, which flatters the router. So he froze every choice before July and tested once on July.",
   "HOW HE DID IT: Tiers were built on April and May only (31 models). Models were fit on April to May (2,446 votes), probabilities were calibrated on June 1 to 15 (885 votes), and the cut-off was chosen on June 16 to 30 (661 votes) to keep 95% quality. Then everything was frozen and replayed once on July (1,036 Premium vs Budget votes). He also tested routers that know which two models are paired and their prices, not just the question.",
-  "WHERE THE NUMBERS COME FROM (validation/results/july_policies.csv, at the 95% target): Random 94.85% quality, 11.87% savings. Question-only random forest 99.23%, 4.39%. Question-only logistic 93.56%, 12.60%. Logistic with the model pair 94.79%, 42.93%. The rule chosen in June (estimated quality gain per extra dollar) 91.72%, 56.97%; its bootstrap range is 87.1% to 96.5% quality and 52.1% to 61.6% savings. Pair-aware logistic has the best July AUC, 0.550.",
+  "WHERE THE NUMBERS COME FROM (validation/results/july_policies.csv, at the 95% target): Random 94.85% quality (shown as 94.8%), 11.87% savings. Question-only random forest 99.23%, 4.39%. Question-only logistic 93.56%, 12.60%. Logistic with the model pair 94.79%, 42.93%. The rule chosen in June (estimated quality gain per extra dollar) 91.72%, 56.97%; its bootstrap range is 87.1% to 96.5% quality and 52.1% to 61.6% savings. Pair-aware logistic has the best July AUC, 0.550.",
   "WHY THE NUMBERS DIFFER FROM SLIDE 10: Different cohort. Tiers built on April and May give 1,036 July votes instead of 2,850, so do not compare the rows one for one.",
-  "WHY IT MATTERS: The re-test agrees with our main finding. Routers that only read the question save little. The big savings come from knowing which models are involved and what they cost, which is exactly the default-model decision. Even then, no router reliably met both 95% quality and 40% savings.",
+  "HOW TO READ THE TABLE: The last column asks whether each router meets both parts of our hypothesis. The boxed row, the pair-aware logistic regression, is the closest: 42.9% savings at 94.79% quality, 0.21 points under the 95% bar. It reads the question plus which two models are in the vote, along with their historical strength, token counts and expected cost.",
+  "WHY IT MATTERS: The re-test agrees with our main finding. Routers that only read the question save little. The big savings come from knowing which models are involved and what they cost, which is exactly the default-model decision. Inside one company the router always chooses between the same two models, so most of this edge turns into the question of which cheap model to pair with. Even the best router did not meet both 95% quality and 40% savings.",
   "LAUNCH GATE (from Anurag's deck): the rule chosen in June kept 97.76% of quality in late June, so it qualified, then kept only 91.72% in July. Its bootstrap range, 87.1% to 96.5%, dips below the 95% bar, so there is not enough evidence to promise 95% (validation/results/locked_choices.csv and uncertainty.csv). A rule that passes validation can still fail on new traffic: test on your own requests before you commit.",
   "NEXT: even if quality were fine, a router costs money to build and run. The next slide shows when it pays."
 ]);
@@ -498,7 +496,7 @@ notes(s, [
 s = pres.addSlide({ masterName: "TITLE_LIGHT", sectionTitle: "Close" });
 s.addText("Pay for Premium only where it wins", { placeholder: "title" });
 s.addText([
-  { text: "Premium wins only 47% of blind votes, and the question alone barely predicts which ones. Fix the default first; add a router only at high volume.", options: { breakLine: true } },
+  { text: "Premium wins only 47% of blind votes. Our best router came close (43% savings at 94.8% quality); switching the default clears the bar. Fix the default first.", options: { breakLine: true } },
   { text: " ", options: { breakLine: true, fontSize: 10 } },
   { text: "Try our tool: type a prompt, set your volume, see the yearly bill.", options: { fontSize: 17, bold: true, color: HEX.teal, breakLine: true } },
   { text: " ", options: { breakLine: true, fontSize: 8 } },
@@ -506,7 +504,7 @@ s.addText([
 ], { placeholder: "body" });
 notes(s, [
   "TIME: about 0:30 (slide 17 of 17; whole talk 15 minutes).",
-  "WHAT TO SAY: Premium wins about half the time (47%), and the question alone rarely tells you which half (AUC 0.54). So pick a good-value default model first, then let a simple router fine-tune.",
+  "WHAT TO SAY: Premium wins only 47% of blind votes, and the question alone barely predicts which ones (AUC 0.54). Our best router, which also knows which models are paired, came close: 43% savings at 94.8% quality. Switching the default clears the bar. So pick a good-value default model first, then consider a router only at high volume.",
   "Then open the floor for questions. Backup answers are in the speaker notes of each slide, under WHERE THE NUMBERS COME FROM and IF ASKED.",
 ]);
 
@@ -623,7 +621,7 @@ notes(s, [
   "BACKUP SLIDE: do not present. Use only if asked.",
   "WHAT THIS SLIDE SHOWS: The cut-off slider is a dial between saving money and keeping quality. Each row is one setting, applied to the 2,850 July test votes at 1 million requests a month.",
   "WHERE THE NUMBERS COME FROM: For each cut-off, 'To Budget' is the share of July questions whose predicted chance of a Premium win is below it. Quality and savings come from the router's cost-quality curve at that share. Saved per year = 12 million requests x (always-Premium cost minus router cost): $23,179, $39,991, $66,247, $94,205 and $122,142.",
-  "HOW TO READ THE TABLE: At our setting (0.346, boxed) the router sends 24% to Budget, keeps 95.2% of quality and saves about $40K. At 0.450 you save about $94K, which is 43%, over our 40% target, but quality falls to 85.4%. Routing alone cannot give both 95% quality and 40% savings. That is our hypothesis result in one table.",
+  "HOW TO READ THE TABLE: At our setting (0.346, boxed) the router sends 24% to Budget, keeps 95.2% of quality and saves about $40K. At 0.450 you save about $94K, which is 43%, over our 40% target, but quality falls to 85.4%. A question-only router cannot give both 95% quality and 40% savings. That is our hypothesis result in one table.",
   "HOW TO USE IT TO DECIDE: First, set the quality floor your business can accept. Raise the slider until the tool says Misses, then step back one notch: that is the most you can safely save. Second, type your own monthly volume; if a router would cost more in engineering time than it saves, do not build it. Third, look at the best-value list in the tool; if your current default is not there, switching the default is the bigger win (slide 13).",
 ]);
 
