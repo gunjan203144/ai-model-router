@@ -101,10 +101,10 @@ s.addText([
   { text: "OPMGT 565 Business Analytics | Project Group 3 | December 2026", options: { fontSize: 16, color: HEX.mute } },
 ], { placeholder: "body" });
 notes(s, [
-  "TIME: about 0:30 (slide 1 of 16; whole talk 15 minutes).",
+  "TIME: about 0:30 (slide 1 of 17; whole talk 15 minutes).",
   "WHAT TO SAY (about 30 seconds): Many companies send every AI request to one expensive model. That is like shipping every package overnight, even the ones that could go by regular mail. We asked two simple questions. How often is the expensive answer actually better? And how much could a company save by using cheaper models where they are good enough?",
   "WHAT WE USED: 135,634 real votes from Chatbot Arena (LMArena). On that public website a person types a question, two anonymous AI models answer side by side, and the person picks the better answer, calls it a tie, or says both are bad. We joined these votes to each model's July 2025 list price. All the analysis was done in R.",
-  "WHERE 30 TIMES COMES FROM: We sorted the models into Premium, Mid and Budget tiers with k-means clustering (backup slide 17). The median Premium model costs $12.90 per 1,000 requests and the median Budget model costs $0.43. $12.90 divided by $0.43 is 30. On the router's test month the two groups cost $18.20 and $0.61 per 1,000 requests, again 30 times.",
+  "WHERE 30 TIMES COMES FROM: We sorted the models into Premium, Mid and Budget tiers with k-means clustering (backup slide 18). The median Premium model costs $12.90 per 1,000 requests and the median Budget model costs $0.43. $12.90 divided by $0.43 is 30. On the router's test month the two groups cost $18.20 and $0.61 per 1,000 requests, again 30 times.",
   "IF ASKED WHETHER MOST COMPANIES REALLY DO THIS: We say many, not most. Our data has votes and prices, not company behavior, so the one-model default is our starting assumption, not a finding. The point is conditional: if your default is overpriced, here is how much you can save.",
 ]);
 
@@ -119,15 +119,15 @@ T(s, [
   { text: "We also built a live tool: type a prompt and see the right model and the yearly bill.", options: { bold: true, color: HEX.teal } },
 ], { x: 0.5, y: 3.45, w: 9.0, h: 1.65, fontSize: 17, paraSpaceAfter: 8 });
 notes(s, [
-  "TIME: about 1:30 (slide 2 of 16; whole talk 15 minutes).",
+  "TIME: about 1:15 (slide 2 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: We give the answer first, in three numbers.",
   "47%: In a blind vote between a Premium model and a Budget model, people picked the Premium answer only 47% of the time. In the other 53% the Budget answer won (27%) or there was no clear winner (26%, tie or both bad). Careful: do not say the cheap model won 53%. It won 27%.",
   "4% TO 18%: Our router reads the question and decides which AI should answer. In our first test it saved 18% at 95% quality (random routing: 13.5%). In Anurag's stricter re-test, with every choice frozen before July, question-only routers saved 4% to 13%. Either way it misses our 40% target.",
   "48% to 96%: Replacing an overpriced default with a cheaper model of nearly the same quality saves 48% to 96%.",
-  "WHERE THE NUMBERS COME FROM. 47%: 9,000 English, single-question votes where a Premium-tier model met a Budget-tier model, April to July (Premium won 46.9%, Budget won 27.3%, tie or both bad 25.9%). 18%: the router on the unseen July month; it can send 24% of questions to Budget and still keep 95.2% of quality, which cuts cost by 18.3% (slide 10). It saves less than the 24% it moves, likely because the questions it keeps on Premium have longer, costlier answers (we did not test this directly). 48% to 96%: the switch table (slide 12), savings = 1 minus the cheaper model's cost divided by the default's cost. Claude Opus 4 to MiniMax M1 is $38.69 to $1.47 per 1,000 requests, so 96%. Gemini 2.5 Pro to o3 is $13.59 to $7.10, so 48%. The 7th model, o3, has no cheaper near-equal.",
+  "WHERE THE NUMBERS COME FROM. 47%: 9,000 English, single-question votes where a Premium-tier model met a Budget-tier model, April to July (Premium won 46.9%, Budget won 27.3%, tie or both bad 25.9%). 18%: the router on the unseen July month; it can send 24% of questions to Budget and still keep 95.2% of quality, which cuts cost by 18.3% (slide 10). It saves less than the 24% it moves, likely because the questions it keeps on Premium have longer, costlier answers (we did not test this directly). 48% to 96%: the switch table (slide 13), savings = 1 minus the cheaper model's cost divided by the default's cost. Claude Opus 4 to MiniMax M1 is $38.69 to $1.47 per 1,000 requests, so 96%. Gemini 2.5 Pro to o3 is $13.59 to $7.10, so 48%. The 7th model, o3, has no cheaper near-equal.",
   "WHY IT MATTERS: Routing alone does not reach the target. Picking the right default model does. So the first question for a company is which model it uses by default, not how clever its routing is.",
   "STRESS TEST: Anurag re-ran the router with every choice frozen before July (slide 11). Question-only routers saved 4% to 13%, and no router kept 95% quality while saving 40%. Same conclusion.",
-  "THE TOOL: We turned the router into a live tool. We demo it on slide 14.",
+  "THE TOOL: We turned the router into a live tool. We demo it on slide 15.",
 ]);
 
 // ================= 3. Question and rules =================
@@ -149,12 +149,12 @@ rules.forEach((r, i) => {
   T(s, r[1], { x: 5.7, y: y + 0.4, w: 3.8, h: 0.75, fontSize: 15 });
 });
 notes(s, [
-  "TIME: about 0:45 (slide 3 of 16; whole talk 15 minutes).",
+  "TIME: about 0:45 (slide 3 of 17; whole talk 15 minutes).",
   "WHAT WE DID: We wrote down a clear, testable target before looking at results: keep at least 95% of premium quality and cut AI spend by at least 40%. Then we set three rules so the numbers would hold up under questions.",
   "RULE 1, UNSEEN MONTH: A real router is built today and used on tomorrow's requests. So we trained on April to June and tested on July only. Testing on the training months would make results look better than they are.",
   "RULE 2, NO PEEKING: A real router decides before any AI answers, so it may use only the question. Using anything from the answers would be cheating (data leakage). We deleted the answer text from our data.",
   "RULE 3, LENGTH BIAS: People often prefer longer answers even when they are not better, and longer answers cost more because AI is billed per token. Ignoring this would reward wordy, expensive models.",
-  "WHERE THE NUMBERS COME FROM: 95% and 40% are targets we set ourselves. 95% is a common bar for 'users will not notice the difference'. 40% is a saving large enough to matter to a CFO. 30 times is the Premium vs Budget price gap (backup slide 17).",
+  "WHERE THE NUMBERS COME FROM: 95% and 40% are targets we set ourselves. 95% is a common bar for 'users will not notice the difference'. 40% is a saving large enough to matter to a CFO. 30 times is the Premium vs Budget price gap (backup slide 18).",
 ]);
 
 pres.addSection({ title: "Data" });
@@ -180,10 +180,10 @@ T(s, [
   { text: "Paying 30x more bought a clearly better answer in fewer than half of the votes.", options: { bold: true, color: HEX.deep } },
 ], { x: 4.6, y: 3.4, w: 4.9, h: 1.6, fontSize: 15 });
 notes(s, [
-  "TIME: about 0:45 (slide 4 of 16; whole talk 15 minutes).",
+  "TIME: about 0:45 (slide 4 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: Here is what one data point looks like. Chatbot Arena is a blind taste test for AI. A person types a question. Two anonymous models answer side by side. The person picks A, B, a tie, or 'both are bad'. Only after voting do they learn which models they compared. One pick is one head-to-head vote.",
   "HOW TO READ THE CHART: We took every vote where a Premium-tier model faced a Budget-tier model. Blue is the share where people picked the Premium answer. Green is where they picked the Budget answer. Gray is no clear winner.",
-  "WHERE THE NUMBERS COME FROM: 9,000 English, single-question votes from April to July 2025 where one model was Premium-tier and the other Budget-tier (tiers from backup slide 17). Premium won 46.9%, Budget won 27.3%, tie or both bad 25.9%. These shares are printed in our router log (05_router_log.txt, shown on slide 6).",
+  "WHERE THE NUMBERS COME FROM: 9,000 English, single-question votes from April to July 2025 where one model was Premium-tier and the other Budget-tier (tiers from backup slide 18). Premium won 46.9%, Budget won 27.3%, tie or both bad 25.9%. These shares are printed in our router log (05_router_log.txt, shown on slide 6).",
   "WHY TIES COUNT AGAINST PREMIUM HERE: If both answers are equally good, the extra money bought nothing. So we only count a clear Premium win as Premium being worth it.",
   "WHY IT MATTERS: This is the opening for saving money. If Premium is clearly better in fewer than half of the cases, many requests could go to a model that costs 30 times less.",
 ]);
@@ -205,7 +205,7 @@ T(s, [
   { text: "9,000 Premium vs Budget votes, ties kept (6,150 train, 2,850 test). Prices: 49 of 52 models." },
 ], { x: 0.5, y: 4.7, w: 9.0, h: 0.4, fontSize: 14, color: HEX.mute });
 notes(s, [
-  "TIME: about 0:45 (slide 5 of 16; whole talk 15 minutes).",
+  "TIME: about 0:45 (slide 5 of 17; whole talk 15 minutes).",
   "WHAT WE DID: The raw data was 7 files, 1.6 GB, with answers nested inside each row. We flattened it into one row per vote: the two models, the winner, the date, the language, the question text and the question tags. We deleted the answer text so the router could never see it.",
   "WHERE EACH NUMBER COMES FROM (recounted from our processed data): 135,634 votes in total. Keeping English leaves 71,175, removing 64,459 (48%), because only 52% of Arena votes are in English; the next languages are Polish (13,813), undetermined (11,835), Russian (9,263) and Chinese (6,501). Keeping single-question conversations leaves 60,961, removing 10,214 (14%). Keeping votes with a clear winner leaves 44,354, removing 9,656 ties and 6,951 'both bad' votes (27%).",
   "WHY EACH FILTER: English, because our prompt features are English keyword rules and model quality differs by language. One question, because in a longer chat the vote judges the whole conversation, and the router must decide on one question before any model answers. Clear winner, because the Bradley-Terry quality model is a logistic regression and needs a yes or no outcome (did A win?). Chatbot Arena's own leaderboard makes the same choice.",
@@ -227,7 +227,7 @@ T(s, [
   { text: "Quality scores: one logistic regression on 44,354 votes. Reruns in 3 minutes, seed 565." },
 ], { x: 5.5, y: 3.45, w: 4.05, h: 1.5, fontSize: 15 });
 notes(s, [
-  "TIME: about 0:30 (slide 6 of 16; whole talk 15 minutes).",
+  "TIME: about 0:30 (slide 6 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: Everything you see in this deck comes from code we wrote. These are screenshots of our project, not mock-ups.",
   "RIGHT: The project folder and the R code that builds the quality scores. Each vote becomes one row. Each model gets a column: +1 if it was answer A, -1 if it was answer B. A logistic regression (glm with family binomial) then finds one strength per model. That is the Bradley-Terry model, the same method Chatbot Arena uses for its leaderboard.",
   "LEFT: The actual output of our router script. 6,150 training votes and 2,850 test votes. Premium won 46.9% of these votes. Cross-validated CART chose zero splits. And the test AUC for each model on July: 0.500 baseline, 0.518 rule of thumb, 0.539 logistic regression, 0.500 CART, 0.534 random forest.",
@@ -251,7 +251,7 @@ T(s, [
   { text: "We use the style-controlled score.", options: { bullet: true } },
 ], { x: 6.35, y: 3.35, w: 3.15, h: 1.75, fontSize: 15, paraSpaceAfter: 4 });
 notes(s, [
-  "TIME: about 0:45 (slide 7 of 16; whole talk 15 minutes).",
+  "TIME: about 0:45 (slide 7 of 17; whole talk 15 minutes).",
   "BRIDGE FROM THE LAST SLIDE: Before we rank the models, we check that the votes are not just rewarding longer answers.",
   "WHAT WE DID: We gave every model one quality score, then checked whether answer length was inflating it.",
   "THE MODEL, BRADLEY-TERRY (fit as a logistic regression). Why: it is the standard way to rank players from head-to-head games; chess ratings work the same way, and Chatbot Arena uses it. Inputs: for each vote, which model was A, which was B, and who won. What it does: finds one strength score per model that best explains all wins and losses, adjusting for how strong each opponent was. Scale: 1000 is an average model; 100 points higher means about a 64% chance of winning.",
@@ -271,12 +271,12 @@ T(s, [
   { text: "Models to its right pay for quality a cheaper model already gives: Claude Opus 4, Claude Sonnet 4, GPT-4.1." },
 ], { x: 6.65, y: 1.2, w: 2.9, h: 3.9, fontSize: 15 });
 notes(s, [
-  "TIME: about 1:15 (slide 8 of 16; whole talk 15 minutes).",
+  "TIME: about 1:15 (slide 8 of 17; whole talk 15 minutes).",
   "WHAT WE DID: For each model we worked out the cost of a typical request: a typical 26-token question times the input price, plus that model's own average answer length times the output price. Then we plotted cost against the style-controlled quality score.",
   "HOW TO READ THE CHART: Each dot is a model, colored by tier. Further right is more expensive; the axis is a log scale, so each grid step is 10 times the price. Higher means people preferred its answers. The dashed line is the regression. The black step line is the efficient frontier: the best quality available at each price.",
   "THE MODEL, LINEAR REGRESSION. Why: to put one number on how much quality extra money buys. Input: log10 of cost per request (log, because prices range more than 100 times). Output: quality score. Fit: quality = 1138 + 48.9 x log10(cost). R squared 0.40, slope p-value below 0.001, on the 46 priced models with at least 300 votes.",
   "WHERE THE NUMBERS COME FROM. +49 points: the slope, 48.9 points per 10 times the cost. 57%: Bradley-Terry turns a score gap d into a win chance of 1 / (1 + 10^(-d/400)); for d = 48.9 that is 57%. R squared 0.40: price explains 40% of the quality differences; the other 60% depends on which model you pick. Frontier, in order of cost: Gemma 3n, QwQ-32B, Gemma 3 27B, Hunyuan TurboS, Gemini 2.5 Flash-Lite, Qwen3-235B, MiniMax M1, Kimi K2, o4-mini, o3.",
-  "CAVEAT: Arena token counts cover only the visible answer. Reasoning models such as o3 also bill for hidden thinking tokens, so their real cost is higher and o3's spot on the frontier is flattering. The Monte Carlo (slide 13) tests this with a 1x to 3x multiplier.",
+  "CAVEAT: Arena token counts cover only the visible answer. Reasoning models such as o3 also bill for hidden thinking tokens, so their real cost is higher and o3's spot on the frontier is flattering. The Monte Carlo (slide 14) tests this with a 1x to 3x multiplier.",
   "WHY IT MATTERS: Paying 10 times more for a 57% win chance is a weak deal. Any model right of the frontier is paying for quality a cheaper model already delivers. This sets up the switch strategy.",
 ]);
 
@@ -299,9 +299,9 @@ T(s, [
   { text: "Votes are partly taste", options: { bullet: true } },
 ], { x: 6.35, y: 1.3, w: 3.05, h: 3.7, fontSize: 14, paraSpaceAfter: 4 });
 notes(s, [
-  "TIME: about 1:15 (slide 9 of 16; whole talk 15 minutes).",
+  "TIME: about 1:00 (slide 9 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: Our router reads only the question, because a real router must decide before any model answers. We tried three models: logistic regression, a decision tree (CART) and a random forest. Trained on April to June, tested on July. The question barely predicts who wins.",
-  "THE INPUTS: 11 tags that come with the dataset (complexity, creativity, domain knowledge, problem solving, real-world, specificity, technical accuracy, creative writing, instruction following, math, code), 13 text features we computed (length, lines, code block, share of digits, question mark, keyword groups) and the question type. Target: 1 if the Premium answer won, 0 if Budget won, a tie, or both bad. 6,150 votes train the models; 2,850 July votes test them (backup slide 18).",
+  "THE INPUTS: 11 tags that come with the dataset (complexity, creativity, domain knowledge, problem solving, real-world, specificity, technical accuracy, creative writing, instruction following, math, code), 13 text features we computed (length, lines, code block, share of digits, question mark, keyword groups) and the question type. Target: 1 if the Premium answer won, 0 if Budget won, a tie, or both bad. 6,150 votes train the models; 2,850 July votes test them (backup slide 19).",
   "HOW TO READ THE CHART: We grouped questions into 6 types with k-means on 16 question-only features (fit on April to June). Each bar is how often the Premium answer won for that type: advice 50%, creative writing 49%, detailed technical 48%, pasted code 47%, simple chat 46%, math 42%. No type clearly needs Premium, so there is no simple rule to learn.",
   "WHAT AUC MEANS: Take one question where Premium won and one where it did not. AUC is the chance the model ranks the first one higher. 0.5 is a coin flip, 1.0 is perfect.",
   "WHERE THE NUMBERS COME FROM (our router log; slide 6 shows it): baseline 0.500, rule of thumb (code, math or complex and technical to Premium) 0.518, logistic regression 0.539, random forest 0.534. Cross-validated CART chose zero splits, so its AUC is 0.500; a forced 3-level tree reaches only 0.525. In logistic regression only one input is significant, specificity (coefficient -0.258, p = 0.002). Anurag's stricter re-test (slide 11) also finds July AUCs of 0.52 to 0.55.",
@@ -323,7 +323,7 @@ T(s, [
   { text: "Perfect hindsight would save 79%." },
 ], { x: 6.65, y: 1.2, w: 2.9, h: 3.9, fontSize: 15 });
 notes(s, [
-  "TIME: about 1:00 (slide 10 of 16; whole talk 15 minutes).",
+  "TIME: about 1:00 (slide 10 of 17; whole talk 15 minutes).",
   "WHAT WE DID: We turned the router's predictions into money. We ranked the 2,850 July votes by the router's chance that Premium wins. The top share goes to Premium, the rest to Budget. For each share we worked out the cost and the quality.",
   "HOW WE SCORE QUALITY: The answer we would have served scores 1 if people preferred it, 0.5 for a tie, and 0 if it lost. Quality kept = that average divided by the average for always using Premium (0.602). Always using Budget averages 0.398, which is 66% of Premium.",
   "HOW TO READ THE CHART: Moving left saves money; moving down loses quality. The green box is the target. Blue is our router (random forest), gray is random routing, orange is a rule that sends the longest questions to Premium.",
@@ -341,27 +341,54 @@ table(s, [["Router (what it reads)", "Quality kept", "Savings"],
   ["Logistic (question + model pair)", "94.8%", "42.9%"],
   ["Rule chosen in June (pair + prices)", "91.7%", "57.0%"]],
   0.5, 1.2, 5.6, [3.2, 1.2, 1.2], { fontSize: 15, rowH: 0.5 });
-T(s, "All choices frozen in June; tested on 1,036 untouched July votes. Re-test by Anurag Muppala.",
-  { x: 0.5, y: 4.3, w: 5.6, h: 0.7, fontSize: 14, color: HEX.mute });
+T(s, "Fit Apr to May, calibrate Jun 1 to 15, choose Jun 16 to 30, then test once on 1,036 July votes. Re-test by Anurag Muppala.",
+  { x: 0.5, y: 4.3, w: 5.6, h: 0.75, fontSize: 14, color: HEX.mute });
 accentCard(s, 6.35, 1.2, 3.15, 3.85, HEX.amber);
 T(s, [
   { text: "What it shows", options: { bold: true, color: HEX.deep, fontSize: 17, breakLine: true } },
   { text: "Reading the question saves only 4% to 13%.", options: { bullet: true, breakLine: true } },
   { text: "Knowing which two models are paired saves 43% to 57%, but quality slips below 95%.", options: { bullet: true, breakLine: true } },
+  { text: "The June pick kept 97.8% in June but 91.7% in July.", options: { bullet: true, breakLine: true } },
   { text: "The model choice matters more than the question.", options: { bullet: true, bold: true } },
-], { x: 6.6, y: 1.35, w: 2.8, h: 3.6, fontSize: 15, paraSpaceAfter: 8 });
+], { x: 6.6, y: 1.35, w: 2.8, h: 3.6, fontSize: 14, paraSpaceAfter: 6 });
 notes(s, [
-  "TIME: about 1:00 (slide 11 of 16; whole talk 15 minutes).",
+  "TIME: about 1:00 (slide 11 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: Our teammate Anurag stress-tested our router. In our first study we picked the operating point by looking at the July results, which flatters the router. So he froze every choice before July and tested once on July.",
   "HOW HE DID IT: Tiers were built on April and May only (31 models). Models were fit on April to May (2,446 votes), probabilities were calibrated on June 1 to 15 (885 votes), and the cut-off was chosen on June 16 to 30 (661 votes) to keep 95% quality. Then everything was frozen and replayed once on July (1,036 Premium vs Budget votes). He also tested routers that know which two models are paired and their prices, not just the question.",
   "WHERE THE NUMBERS COME FROM (validation/results/july_policies.csv, at the 95% target): Random 94.85% quality, 11.87% savings. Question-only random forest 99.23%, 4.39%. Question-only logistic 93.56%, 12.60%. Logistic with the model pair 94.79%, 42.93%. The rule chosen in June (estimated quality gain per extra dollar) 91.72%, 56.97%; its bootstrap range is 87.1% to 96.5% quality and 52.1% to 61.6% savings. Pair-aware logistic has the best July AUC, 0.550.",
   "WHY THE NUMBERS DIFFER FROM SLIDE 10: Different cohort. Tiers built on April and May give 1,036 July votes instead of 2,850, so do not compare the rows one for one.",
   "WHY IT MATTERS: The re-test agrees with our main finding. Routers that only read the question save little. The big savings come from knowing which models are involved and what they cost, which is exactly the default-model decision. Even then, no router reliably met both 95% quality and 40% savings.",
-  "THE BUSINESS CHECK: A router also costs money to build and run. With an illustrative $60,000 first-year cost and $0.20 overhead per 1,000 requests, the rule chosen in June breaks even at about 526,000 requests a month. At 100,000 requests a month it loses about $49,000 a year. At 5 million it gains about $510,000 (validation/results/business_scenarios.csv). These cost inputs are planning assumptions, not quotes.",
+  "LAUNCH GATE (from Anurag's deck): the rule chosen in June kept 97.76% of quality in late June, so it qualified, then kept only 91.72% in July. Its bootstrap range, 87.1% to 96.5%, dips below the 95% bar, so there is not enough evidence to promise 95% (validation/results/locked_choices.csv and uncertainty.csv). A rule that passes validation can still fail on new traffic: test on your own requests before you commit.",
+  "NEXT: even if quality were fine, a router costs money to build and run. The next slide shows when it pays."
 ]);
 
 pres.addSection({ title: "Savings" });
-// ================= 12. Switch =================
+// ================= 12. Payback =================
+s = content("A router pays off only at high volume", "Savings");
+s.addChart(pres.charts.BAR, [{ name: "Net yearly savings ($K)", labels: ["100K a month", "1M a month", "5M a month"], values: [-48.6, 54.0, 509.9] }],
+  chartBase({ x: 0.4, y: 1.15, w: 5.6, h: 3.95, barDir: "col", barGapWidthPct: 55, chartColors: [HEX.teal], valAxisMinVal: -100, valAxisMaxVal: 600,
+    valAxisHidden: true, valGridLine: { style: "none" }, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '"$"#,##0"K"',
+    showLegend: false, showTitle: true, title: "Net yearly savings after router costs" }));
+accentCard(s, 6.25, 1.2, 3.25, 3.85, HEX.amber);
+T(s, [
+  { text: "526K", options: { bold: true, color: HEX.amber, fontSize: 36, fontFace: "Cambria", breakLine: true } },
+  { text: "requests a month to break even", options: { bold: true, color: HEX.deep, breakLine: true } },
+  { text: " ", options: { breakLine: true, fontSize: 8 } },
+  { text: "Assumes $60K to build and maintain in year one, plus $0.20 per 1,000 requests to run it.", options: { breakLine: true } },
+  { text: " ", options: { breakLine: true, fontSize: 8 } },
+  { text: "Before counting any quality loss.", options: { bold: true } },
+], { x: 6.5, y: 1.3, w: 2.9, h: 3.7, fontSize: 14 });
+notes(s, [
+  "TIME: about 0:45 (slide 12 of 17; whole talk 15 minutes).",
+  "WHAT TO SAY: Savings on the model bill are not profit. A router costs money to build, maintain and run. This chart, from Anurag's analysis, asks when the router pays for itself.",
+  "HOW TO READ THE CHART: Each bar is the net saving in the first year for a company sending 100,000, 1 million or 5 million requests a month, after paying for the router. At 100,000 requests a month the company loses about $49K. At 1 million it gains about $54K. At 5 million it gains about $510K.",
+  "WHERE THE NUMBERS COME FROM (validation/results/business_scenarios.csv): It uses the rule chosen in June, which cut July model spend from $17.02 to $7.33 per 1,000 requests, a gross saving of about $0.0097 per request. Assumed costs: $60,000 fixed in year one (for example $40,000 to build and $20,000 to maintain) and $0.20 per 1,000 requests to run the routing. Break-even = 60,000 / (12 x (0.0097 - 0.0002)) = about 526,000 requests a month.",
+  "WHAT IF: A lean $12,000 build breaks even near 105,000 requests a month. If both model prices fall 40%, the $60,000 case needs about 890,000; if they rise 40%, about 374,000. These cost inputs are planning assumptions, not quotes.",
+  "THE CATCH: This is the most aggressive rule, which saves 57% but missed the 95% quality bar. A question-only router saves far less (4% to 18%), so it needs far more volume to pay off. None of this counts the cost of worse answers: one extra $5 support contact per 1,000 requests would cost $60,000 a year at 1 million requests a month.",
+  "WHY IT MATTERS: For most companies, switching the default is cheaper and simpler than building a router. That is the next slide.",
+]);
+
+// ================= 13. Switch =================
 s = content("6 of 7 popular defaults have a far cheaper near-equal", "Savings");
 table(s, [["Default model", "Cost / 1,000", "Switch to", "Its cost", "Quality kept", "Savings"],
   ["Claude Opus 4", "$38.69", "MiniMax M1", "$1.47", "97%", "96%"],
@@ -375,7 +402,7 @@ table(s, [["Default model", "Cost / 1,000", "Switch to", "Its cost", "Quality ke
 T(s, "Quality kept = expected vote share of the cheaper model divided by the default's (over 100% = cheaper model expected to win). Based on Arena scores: confirm with an A/B test.",
   { x: 0.5, y: 4.45, w: 9.0, h: 0.7, fontSize: 14, color: HEX.mute });
 notes(s, [
-  "TIME: about 1:00 (slide 12 of 16; whole talk 15 minutes).",
+  "TIME: about 1:00 (slide 13 of 17; whole talk 15 minutes).",
   "WHAT WE DID: A second strategy. Instead of deciding question by question, change the default model once.",
   "HOW: For each popular premium model we looked at every cheaper model. Bradley-Terry turns the quality score gap into an expected win chance. Quality kept = the cheaper model's expected vote share divided by the default's. We picked the cheapest model that keeps at least 95%.",
   "WHERE THE NUMBERS COME FROM: Savings = 1 minus (new cost / old cost) per 1,000 requests. Opus 4: 1 - 1.47 / 38.69 = 96%. Sonnet 4: 1 - 0.49 / 7.26 = 93%. GPT-4.1: 1 - 0.64 / 5.73 = 89%. Grok 4: 1 - 2.88 / 20.15 = 86%. ChatGPT-4o: 1 - 2.88 / 11.16 = 74%. Gemini 2.5 Pro: 1 - 7.10 / 13.59 = 48%. o3 is on the efficient frontier, so nothing cheaper keeps 95%. That is why it is 6 of 7.",
@@ -383,11 +410,11 @@ notes(s, [
   "WHY IT MATTERS: This is where the hypothesis is met: 6 of 7 defaults keep 95% of quality and save 48% to 96%.",
 ]);
 
-// ================= 13. Monte Carlo =================
+// ================= 14. Monte Carlo =================
 s = content("Switching away from Opus 4 beats routing by far", "Savings");
 s.addImage({ path: SFIG("monte_carlo.png"), x: 0.4, y: 1.15, w: 9.2, h: 9.2 * 4.0 / 9.0, altText: "Median and 90% range of yearly savings for the router and three model switches" });
 notes(s, [
-  "TIME: about 0:45 (slide 13 of 16; whole talk 15 minutes).",
+  "TIME: about 0:45 (slide 14 of 17; whole talk 15 minutes).",
   "WHAT WE DID: We put dollar values on both strategies for a company sending 1 million requests a month.",
   "THE METHOD, MONTE CARLO SIMULATION. Why: the future is uncertain, so one single guess would mislead. We ran 10,000 possible futures. Inputs varied in each draw: monthly volume (0.8 to 1.2 million requests), future price cuts (0% to 40%), hidden reasoning tokens for thinking models (1x to 3x, because Arena does not count them), and the mix of request types (resampled from July). What it does: works out the yearly saving in each future, so we get a range instead of one number.",
   "CAVEAT ON 7x: $357K / $50K is about 7, but the two start from different bills. The Opus switch starts from Opus 4 at $38.69 per 1,000 requests; the router starts from the average Premium model at $18.20. So 7x compares two companies, not two options for one company.",
@@ -398,7 +425,7 @@ notes(s, [
 ]);
 
 pres.addSection({ title: "The tool" });
-// ================= 14. The tool =================
+// ================= 15. The tool =================
 s = content("Our tool: pick the model, see the yearly bill", "The tool");
 const inH = 3.75, inW = inH * 775 / 1107;
 s.addImage({ path: SFIG("app_inputs.png"), x: 0.55, y: 1.2, w: inW, h: inH, altText: "Tool inputs: prompt box, cut-off slider and requests per month" });
@@ -420,26 +447,27 @@ T(s, [
   { text: "B Yearly bill, quality kept, pass or fail" },
 ], { x: 7.7, y: 1.25, w: 1.9, h: 3.8, fontSize: 14, paraSpaceAfter: 3 });
 notes(s, [
-  "TIME: about 1:45 (slide 14 of 16; whole talk 15 minutes).",
+  "TIME: about 1:30 (slide 15 of 17; whole talk 15 minutes).",
   "WHAT WE BUILT: Besides the analysis, we built a working tool in R Shiny (R's way of making a small interactive web page). It turns the router into something a manager can use: type a prompt and see which model it should go to, why, and what that choice costs a year. These are screenshots of the real app.",
   "WHAT YOU CAN CHANGE (amber numbers): 1. The prompt. 2. The cut-off slider: the router gives every prompt a chance that the Premium answer would win; if that chance is below the cut-off, the prompt goes to Budget. 3. Requests per month, so the bill matches your company. 4. The prompt tags (code, math, creative writing and so on), which the app guesses from keywords and you can correct.",
   "WHAT YOU GET (teal letters): A. The decision, the chance that Premium wins and the cost of this one request. B. A yearly cost table for always-Premium, always-Budget and the router at your cut-off: the share sent to Budget, the quality kept, the yearly cost and the savings, plus whether you still meet the 95% quality bar.",
   "WHERE THE NUMBERS COME FROM: The example 'Translate good morning into Spanish' gets an 18% chance of a Premium win, so it goes to Budget. Cost per request: Premium about $0.0182 and Budget about $0.0006, the average cost of the Premium and Budget models in the July test votes (30x apart). The yearly table applies your cut-off to the 2,850 July test votes, so quality and savings are measured on a month the model never saw. At the default cut-off of 0.346: 24% to Budget, 95.2% quality, $178,418 a year against $218,409 for always-Premium, a saving of about $40K.",
+  "SECOND TOOL: Anurag also built a planning app (shiny::runApp(\"validation\")). You pick a policy and a quality target, then enter monthly volume, fixed cost, overhead per request and a price multiplier. It replays July and shows net savings, break-even volume and whether the policy met the quality floor.",
   "HOW TO READ THE CHANCE: Treat it as a rough signal, not a promise. The router's AUC is about 0.54 (slide 9).",
   "DEMO SCRIPT (about 1 minute): Type hi: 3% chance, Budget. Type a short translation: 18%, Budget. Pick the buggy code example: 57%, Premium. Then move the slider right and watch the savings go up and quality go down.",
-  "IF ASKED WHY THE TOOL SAYS $40K BUT SLIDE 13 SAYS $50K: The tool shows one July estimate at list prices. The Monte Carlo also varies volume, future price cuts and hidden reasoning tokens, which make Premium more expensive, so its middle estimate is a bit higher.",
+  "IF ASKED WHY THE TOOL SAYS $40K BUT SLIDE 14 SAYS $50K: The tool shows one July estimate at list prices. The Monte Carlo also varies volume, future price cuts and hidden reasoning tokens, which make Premium more expensive, so its middle estimate is a bit higher.",
 ]);
 
 pres.addSection({ title: "Close" });
-// ================= 15. Checklist =================
+// ================= 16. Checklist =================
 s = content("What to do: fix the default first, in 6 steps", "Close");
 const check = [
   ["Know your bill", "Model, requests a month and cost per request, from the invoice."],
   ["Place it on the market map", "Right of the frontier means you pay for quality a cheaper model gives."],
   ["Shortlist 2 or 3 cheaper models", "Keep those with 95% or more of your model's quality score."],
-  ["Test on your own traffic", "Blind comparison of past requests, then a 5% to 10% live A/B test."],
+  ["Test on your own traffic", "Blind-test one cheaper model. Track resolution, repeat contacts, time to finish."],
   ["Count hidden costs", "Reasoning tokens, switching effort and engineering time."],
-  ["Switch, monitor, recheck", "Track quality each quarter. Add a router only at high volume."],
+  ["Switch, monitor, recheck", "Recheck each quarter. Shadow-test a router only at high volume."],
 ];
 check.forEach((c, i) => {
   const col = i % 2, row = Math.floor(i / 2);
@@ -450,23 +478,23 @@ check.forEach((c, i) => {
   T(s, c[1], { x: x + 0.8, y: y + 0.48, w: 3.5, h: 0.62, fontSize: 14 });
 });
 notes(s, [
-  "TIME: about 1:00 (slide 15 of 16; whole talk 15 minutes).",
+  "TIME: about 1:00 (slide 16 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: If you take one thing away, it is this checklist. It works for a company that overspends on Premium and for one that uses only cheap models.",
   "1. KNOW YOUR BILL: From your AI provider's invoice: which model, how many requests a month, and the cost per request.",
   "2. PLACE IT ON THE MARKET MAP: Look up its quality score (public leaderboards such as LMArena) and its cost per request. If cheaper models sit at about the same height, you are right of the frontier and overpaying (slide 8).",
-  "3. SHORTLIST: Pick 2 or 3 cheaper models that keep at least 95% of the quality. Use our method: the score gap turns into an expected win chance, 1 / (1 + 10^(-gap/400)) (slide 12).",
-  "4. TEST ON YOUR OWN TRAFFIC (the step that matters most, because Arena voters are not your customers): First an offline test: run a few hundred real past requests through your model and the candidates, and have your team or an AI judge compare the answers blind. Then a live A/B test: send 5% to 10% of real traffic to the cheaper model for a few weeks and track customer satisfaction, complaints, task completion and escalations to a human.",
+  "3. SHORTLIST: Pick 2 or 3 cheaper models that keep at least 95% of the quality. Use our method: the score gap turns into an expected win chance, 1 / (1 + 10^(-gap/400)) (slide 13).",
+  "4. TEST ON YOUR OWN TRAFFIC (the step that matters most, because Arena voters are not your customers): First an offline test: run a few hundred real past requests through your model and the candidates, and have your team or an AI judge compare the answers blind. Then a live A/B test: send 5% to 10% of real traffic to the cheaper model for a few weeks. Track what the business feels: resolution rate, repeat contacts, time to completion, complaints and escalations to a human. As Anurag\'s deck puts it, an answer that triggers a second support contact can erase the token savings.",
   "5. COUNT HIDDEN COSTS: Reasoning models bill for hidden thinking tokens, so measure real tokens, not list prices. Include the engineering time to switch.",
-  "6. SWITCH, MONITOR, RECHECK: Keep the quality metrics running and recheck every quarter, because prices fall and new models arrive quickly. Only then consider a router for the riskiest requests, and use our tool to check whether it pays.",
+  "6. SWITCH, MONITOR, RECHECK: Keep the quality metrics running and recheck every quarter, because prices fall and new models arrive quickly. Only then consider a router: first shadow-score the same requests without serving them, and promote it only when quality and net savings both clear the bar you agreed on (slide 12 shows the volume it needs).",
   "THE THREE MOVES, RANKED BY PAYOFF (what steps 1 to 6 add up to):",
-  "1. Check the default model first. If it sits right of the efficient frontier, switching can save 48% to 96% at 95% quality (slide 12). This is where most of the money is: about $357K a year for Opus 4 to MiniMax M1 at 1M requests a month (slide 13).",
+  "1. Check the default model first. If it sits right of the efficient frontier, switching can save 48% to 96% at 95% quality (slide 13). This is where most of the money is: about $357K a year for Opus 4 to MiniMax M1 at 1M requests a month (slide 14).",
   "2. Add a router only at high volume. A question-only router saves about 18% in our first study (slide 10) and 4% to 13% in the stricter re-test (slide 11). Even the rule chosen in June, which saves 57%, needs about 526,000 requests a month to repay an illustrative $60,000 first-year cost, and that rule missed the 95% gate; a question-only router saves far less, so it would need much more volume. We did not test it on top of a switched default, so do not simply add the two savings together.",
-  "3. Test on your own traffic. Arena voters are not your customers, and quality is the real risk, so run an A/B test before switching fully (checklist, slide 15).",
+  "3. Test on your own traffic. Arena voters are not your customers, and quality is the real risk, so run an A/B test before switching fully (checklist, slide 16).",
   "LIMITS TO STATE OPENLY: Arena questions come from AI enthusiasts (29% involve code), not a company's customers. We used English, single-question votes only. Switch quality rests on Arena scores, not a held-out test. Hidden reasoning tokens are simulated (1x to 3x), not measured. Mid-2025 prices age fast, but the method carries over to new models. In the first study we chose the router cut-off by looking at July; the frozen re-test (slide 11) fixes that and gives the same conclusion.",
   "WHERE THIS COMES FROM: Steps 2, 3 and 6 use our own methods (market map, switch table, tool). Steps 1, 4 and 5 are standard practice we recommend; we did not test them ourselves.",
 ]);
 
-// ================= 16. Close =================
+// ================= 17. Close =================
 s = pres.addSlide({ masterName: "TITLE_LIGHT", sectionTitle: "Close" });
 s.addText("Pay for Premium only where it wins", { placeholder: "title" });
 s.addText([
@@ -477,13 +505,13 @@ s.addText([
   { text: "Limits: Arena voters, not your customers; English, one question; mid-2025 prices.", options: { fontSize: 14, color: HEX.mute } },
 ], { placeholder: "body" });
 notes(s, [
-  "TIME: about 0:30 (slide 16 of 16; whole talk 15 minutes).",
+  "TIME: about 0:30 (slide 17 of 17; whole talk 15 minutes).",
   "WHAT TO SAY: Premium wins about half the time (47%), and the question alone rarely tells you which half (AUC 0.54). So pick a good-value default model first, then let a simple router fine-tune.",
   "Then open the floor for questions. Backup answers are in the speaker notes of each slide, under WHERE THE NUMBERS COME FROM and IF ASKED.",
 ]);
 
 pres.addSection({ title: "Backup" });
-// ================= 17. Tiers =================
+// ================= 18. Tiers =================
 s = content("Premium costs 30x more, still loses 1 vote in 3", "Backup");
 table(s, [["Tier", "Models", "Avg quality", "Cost / 1,000 req", "Examples"],
   ["Premium", "11", "1071", "$12.90", "o3, Gemini 2.5 Pro, Grok 4, Claude Opus 4"],
@@ -506,7 +534,7 @@ notes(s, [
   "WHY IT MATTERS: Premium is better on average, but the quality gap is small next to the price gap. That is the opening: on many requests, the budget answer is good enough. These tiers also define Premium and Budget for the router.",
 ]);
 
-// ================= 18. Router setup =================
+// ================= 19. Router setup =================
 s = content("The router has to decide before any model answers", "Backup");
 const steps = [["Question", "What the user typed"], ["Features", "11 tags, 13 text features, question type"], ["Model", "Logistic, CART, random forest"], ["Decision", "Low chance Premium wins: Budget"]];
 steps.forEach((st, i) => {
@@ -530,7 +558,7 @@ notes(s, [
   "THE DECISION: If the predicted chance is below a cut-off, the question goes to Budget; otherwise to Premium. The cut-off sets how much traffic goes to Budget.",
 ]);
 
-// ================= 19. Bootstrap =================
+// ================= 20. Bootstrap =================
 s = content("Same share on Premium, 3.3 points more quality", "Backup");
 stat(s, 0.5, 1.2, 2.85, "95.2%", "quality kept by our router with 76% of questions on Premium", HEX.teal);
 stat(s, 3.575, 1.2, 2.85, "91.9%", "quality kept by random routing at the same 76%", HEX.mute);
@@ -549,7 +577,7 @@ notes(s, [
   "WHY IT MATTERS: The edge is small but real. For about the same money, users get slightly better answers.",
 ]);
 
-// ================= 20. Mirror =================
+// ================= 21. Mirror =================
 s = content("Cheap-only? Upgrade the riskiest 20% first", "Backup");
 s.addChart(pres.charts.BAR, [
   { name: "Router picks", labels: ["10%", "20%", "30%", "50%"], values: [15.1, 32.5, 39.9, 61.2] },
@@ -572,7 +600,7 @@ notes(s, [
   "WHY IT MATTERS: The problem is real both ways. All-premium overpays; all-cheap gives up a third of the quality. For a cheap-only company, the router is a sensible way to choose upgrades, but the better first move is a cheap model that sits on the efficient frontier, such as Gemini 2.5 Flash-Lite or Qwen3-235B. Same lesson: fix the default first.",
 ]);
 
-// ================= 21. Using the tool =================
+// ================= 22. Using the tool =================
 s = content("The cut-off is a dial: more savings, less quality", "Backup");
 table(s, [["Cut-off", "To Budget", "Quality", "Saved/yr", "95% bar"],
   ["0.300", "15%", "97.4%", "$23K", "Meets"],
@@ -596,7 +624,26 @@ notes(s, [
   "WHAT THIS SLIDE SHOWS: The cut-off slider is a dial between saving money and keeping quality. Each row is one setting, applied to the 2,850 July test votes at 1 million requests a month.",
   "WHERE THE NUMBERS COME FROM: For each cut-off, 'To Budget' is the share of July questions whose predicted chance of a Premium win is below it. Quality and savings come from the router's cost-quality curve at that share. Saved per year = 12 million requests x (always-Premium cost minus router cost): $23,179, $39,991, $66,247, $94,205 and $122,142.",
   "HOW TO READ THE TABLE: At our setting (0.346, boxed) the router sends 24% to Budget, keeps 95.2% of quality and saves about $40K. At 0.450 you save about $94K, which is 43%, over our 40% target, but quality falls to 85.4%. Routing alone cannot give both 95% quality and 40% savings. That is our hypothesis result in one table.",
-  "HOW TO USE IT TO DECIDE: First, set the quality floor your business can accept. Raise the slider until the tool says Misses, then step back one notch: that is the most you can safely save. Second, type your own monthly volume; if a router would cost more in engineering time than it saves, do not build it. Third, look at the best-value list in the tool; if your current default is not there, switching the default is the bigger win (slide 12).",
+  "HOW TO USE IT TO DECIDE: First, set the quality floor your business can accept. Raise the slider until the tool says Misses, then step back one notch: that is the most you can safely save. Second, type your own monthly volume; if a router would cost more in engineering time than it saves, do not build it. Third, look at the best-value list in the tool; if your current default is not there, switching the default is the bigger win (slide 13).",
+]);
+
+// ================= 23. How the cost-aware rule decides =================
+s = content("How the cost-aware rule values an upgrade", "Backup");
+[["Estimate the benefit", "From past votes, how much would serving Premium raise the vote score? A tie means no gain."],
+ ["Estimate the bill", "From prices, prompt tokens and each model's usual answer length. Divide the benefit by the extra dollars."],
+ ["Set the cut-off", "In late June, find the cheapest cut-off that keeps 95%. Freeze it and apply it to July."]].forEach((c, i) => {
+  const x = 0.5 + i * 3.075;
+  accentCard(s, x, 1.25, 2.85, 3.0, i === 2 ? HEX.amber : HEX.teal);
+  numDot(s, x + 0.25, 1.42, i + 1, i === 2 ? HEX.amber : HEX.teal);
+  T(s, c[0], { x: x + 0.25, y: 1.98, w: 2.45, h: 0.45, fontSize: 17, bold: true, color: HEX.deep });
+  T(s, c[1], { x: x + 0.25, y: 2.45, w: 2.45, h: 1.75, fontSize: 15 });
+});
+T(s, "Result: 57.0% savings but 91.7% quality in July. Source: validation/evaluate.R, Anurag Muppala.", { x: 0.5, y: 4.5, w: 9.0, h: 0.5, fontSize: 14, color: HEX.mute });
+notes(s, [
+  "BACKUP SLIDE: do not present. Use only if asked.",
+  "WHAT IT IS: The rule chosen in June in Anurag's re-test (slide 11). Instead of asking only 'will Premium win?', it asks 'how much quality does each extra dollar buy?'. It estimates the vote-score gain from serving Premium for this pair of models, divides by the extra cost, and upgrades only questions above a cut-off.",
+  "WHERE THE NUMBERS COME FROM: validation/results/locked_choices.csv and july_policies.csv. In late June it kept 97.8% of quality with 55% of questions on Premium. In July it kept 91.7% and saved 57.0%.",
+  "WHY IT MATTERS: It is the strongest saver we found, and it still missed the 95% bar on new traffic.",
 ]);
 
 (async () => {
