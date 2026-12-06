@@ -1,8 +1,43 @@
 # AI Model Router: Is the Premium Model Worth It?
 
-An end-to-end analytics project in R that uses **135,634 real human preference votes** to test whether companies can send AI requests to cheaper language models without losing quality.
+## Team review
 
-**Key finding:** a premium model gives a strictly better answer than a budget model in only **47%** of head-to-head comparisons, while costing about **30x** more. A router that reads only the prompt saves **18%** at 95% quality. Switching the default to a better-value model saves **48% to 96%**.
+Should a company pay for Premium on every request? The project evaluates two purchasing decisions: choosing a cheaper default model and buying Premium selectively. One Arena vote compares two answers to the same prompt. Serving the preferred answer earns one point, a tie or both-bad verdict earns half, and a loss earns zero. Retained quality is the average policy score divided by the always-Premium score on the same requests.
+
+| Study | How the policy was chosen | July comparisons | Quality retained | Gross model savings |
+|---|---|---:|---:|---:|
+| Original prompt forest | April-June training; cutoff chosen on the July curve | 2,850 | 95.22% | 18.31% |
+| Revised prompt forest benchmark | Training, calibration and cutoff selection all precede July | 1,036 | 99.23% | 4.39% |
+| Revised June-selected policy | Rank estimated preference gain per extra dollar; freeze the cutoff in June | 1,036 | 91.72% | 56.97% |
+
+**Decision:** pilot a named cheaper default on company tasks before funding routing. The revised winner retained 97.76% in late June and missed the 95% floor in July. Its historical spend reduction cleared the 40% target. Under the illustrative year-one assumptions of $60,000 fixed cost and $0.20 overhead per thousand requests, break-even is about 526,000 requests per month, before counting the cost of poorer answers. Earlier tier construction changes the eligible July cohort, so the first and third rows cannot measure algorithmic improvement directly.
+
+**Review materials:** [executive deck](slides/AI-Model-Router-Executive-Validation.pptx), [methodology and business scenarios](validation/README.md), [July policy results](validation/results/july_policies.csv), [change log](CHANGELOG.md), and [original baseline deck](slides/AI-Model-Router-Group3.pptx).
+
+### Reproduce the revised study
+
+Run commands from the repository root. To inspect the saved results or launch the planner, the committed CSVs are sufficient. To refit the analysis:
+
+1. Download all seven files from the dataset's [Parquet directory](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k/tree/main/data) into `data/raw/arena/`, keeping their original names. Compare the SHA-256 digests with [the input manifest](docs/arena-shards.csv). Historical prices are supplied in `data/processed/model_prices.csv`.
+2. Use R with the packages listed under **Baseline execution** below. The revised fit uses Arrow, dplyr, ggplot2, rpart, randomForest and pROC. The planner uses shiny. [Tested R and analysis package versions](validation/results/session.txt).
+3. Build the vote and prompt tables, then fit the revised study. The evaluator rebuilds the training-period market map internally. On Windows PowerShell, the following settings reproduce the tested baseline environment as well.
+
+```powershell
+$env:LC_ALL = 'English_United States.utf8'
+$env:TZ = 'America/Los_Angeles'
+Rscript --vanilla R/01_build_votes.R
+Rscript --vanilla validation/evaluate.R
+```
+
+Use the installed Rscript executable's full path if it is outside PATH. On other operating systems use an available UTF-8 locale. Stage 01 writes the processed Parquet files; the evaluator writes nine CSVs and session information in `validation/results/`. For a comparison with the committed reference results, rerun in a separate checkout or scratch directory.
+
+4. Start the **revised planning tool** from an R console with `shiny::runApp("validation")`. To rebuild the executive PowerPoint, install Python 3 with `python-pptx` and run `python validation/build_deck.py` from the root. That builder uses both revised CSVs and the committed baseline summary tables.
+
+The revised study fits on April-May, calibrates probabilities on June 1-15, chooses policies on June 16-30, then replays July. It compares prompt-only methods, gradient boosting, pair-aware regression, and estimates of preference gain per incremental dollar. July had already been inspected during the baseline project. Human preference, 2025 list prices and Arena traffic limit transfer to customer satisfaction, current invoices and production traffic. The session bootstrap holds the chosen policy fixed. No actual company savings or latency improvement was measured.
+
+## Original baseline study
+
+The remaining sections describe the team's historical pipeline and results.
 
 ## The idea in plain words
 
@@ -62,7 +97,7 @@ Switching saves far more than routing.
 
 | Path | Contents |
 | --- | --- |
-| `R/` | Analysis pipeline, run in number order (`00` to `08`), plus shared prompt features in `features.R` |
+| `R/` | Analysis pipeline, run in number order (`00` to `09`), plus shared prompt features in `features.R` |
 | `shiny/` | Interactive router demo and its saved models |
 | `data/processed/` | Hand-checked 2025 model price table and the OpenRouter price snapshot |
 | `data/raw/openrouter/` | Raw OpenRouter model list (JSON) |
@@ -71,9 +106,9 @@ Switching saves far more than routing.
 | `docs/` | Data profile and pricing notes |
 | `slides/` | Presentation deck and the script that builds it |
 
-## How to run
+## Baseline execution
 
-Requirements: R (tested on 4.6.1) with `arrow`, `dplyr`, `tidyr`, `jsonlite`, `tibble`, `ggplot2`, `scales`, `rpart`, `rpart.plot`, `randomForest`, `pROC` and `shiny`. Node.js with `pptxgenjs` is needed only to rebuild the deck.
+Requirements: R (tested on 4.6.1) with `arrow`, `dplyr`, `tidyr`, `jsonlite`, `tibble`, `ggplot2`, `scales`, `rpart`, `rpart.plot`, `randomForest`, `pROC` and `shiny`. Node.js with `pptxgenjs` is needed only to rebuild the original deck.
 
 1. Download the 7 Parquet files from [lmarena-ai/arena-human-preference-140k](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k) into `data/raw/arena/`. The raw data is not stored in this repository because of its size.
 2. From the project root, run the scripts in order:
@@ -93,7 +128,7 @@ Requirements: R (tested on 4.6.1) with `arrow`, `dplyr`, `tidyr`, `jsonlite`, `t
    shiny::runApp("shiny")
    ```
 
-Scripts with random steps use seed 565, so a full rerun gives the same results. The full run takes about 3 minutes and also refreshes the files the demo needs.
+The scripts set random seeds and refresh the baseline demo files. On Windows the explicit UTF-8 locale above was necessary to reproduce the saved prompt clusters and downstream tables.
 
 ## Data sources
 

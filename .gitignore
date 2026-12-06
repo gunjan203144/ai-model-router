@@ -11,3 +11,34 @@ data/processed/*.rds
 ~$*
 Thumbs.db
 desktop.ini
+
+# Isolated reproduction runs, caches and local scratch files
+/reproduction-*/
+/validation/results/run.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.venv/
+node_modules/
+.Ruserdata
+renv/library/
+renv/staging/
+*.partial
+*.tmp
+.DS_Store
+
+# Local environment settings, credentials and private key material
+.env
+.env.*
+!.env.example
+.Renviron
+.httr-oauth
+.aws/
+.ssh/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
